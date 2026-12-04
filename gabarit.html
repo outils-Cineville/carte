@@ -1,0 +1,459 @@
+<title>Carte des cinémas Cinéville</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, quiet and premium: a network map shown to partners
+   IDEA the night-sky network map: France as a dark plate, each cinema a point of light
+   PICTURE the network's part of France in deep navy, small bare C and K pictos with a soft glow and city names, a glass panel for each cinema's spec sheet
+   COLOUR night navy gradient #071634 to #0d2a63, plate #133b7d, cyan #5fd3ff (generalist), Katorza yellow #FFDD00 (art house), white text
+   TYPE Archivo 800 for titles + Source Sans 3 for text
+   LAYOUT laptop: title and figures across the top, filter row, then a wide map framed on the network (Brittany to Alsace) with the legend on it; fiche slides over the map's right side; table below. Phone: stacked */
+:root{color-scheme:dark;--bg:#071634;--bg2:#0b2353;--ink:#ffffff;--soft:#c3d2ea;--mute:#8ea3c4;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.22);--cyan:#5fd3ff;--yel:#ffdd00;--gold:#f3cf6b;--plate:#14407f;--plate2:#0f3166}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;background:radial-gradient(120% 80% at 75% 10%,#0e2d68 0%,#0a2050 45%,#071634 100%) fixed;background-color:var(--bg);overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Source Sans 3",sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+[hidden]{display:none!important}
+.brand{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-block:20px;border-bottom:1px solid var(--line)}
+.logos{display:flex;align-items:center;gap:22px}
+.logos img{display:block;height:30px;width:auto}
+.logos .lkz{height:36px}
+.logos img+img{padding-left:22px;border-left:1px solid var(--line2)}
+.brand .acts{display:flex;gap:8px;flex-wrap:wrap}
+.hero{padding-block:clamp(22px,3vw,36px) 24px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:26px 0 14px}
+.fbar .count{margin-left:auto;font-size:14px;color:var(--mute)}
+.top h1{font-size:clamp(36px,4vw,52px);font-weight:800}
+.top p{color:var(--soft);margin:14px 0 0;font-size:16.5px;max-width:36ch}
+.kpis{display:grid;grid-template-columns:repeat(6,auto);gap:14px 30px}
+.kpi b{display:block;font:600 clamp(24px,2.2vw,30px)/1 Archivo,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.kpi span{font-size:13.5px;color:var(--mute)}
+.ftitle{margin-top:28px;font-size:13.5px;color:var(--mute);display:flex;justify-content:space-between;gap:10px}
+.ftitle button{background:none;border:0;color:var(--cyan);font:inherit;cursor:pointer;padding:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+select,.pill{appearance:none;font:500 14.5px "Source Sans 3",sans-serif;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;min-height:38px;padding:7px 12px;cursor:pointer}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+select option{background:#0b2353;color:#fff}
+.pill:hover,select:hover{border-color:var(--line2)}
+.pill[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan);background:rgba(95,211,255,.08)}
+.legend{position:absolute;left:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--soft);background:rgba(7,22,52,.65);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;padding:9px 14px;max-width:calc(100% - 32px)}
+.legend span{display:flex;align-items:center;gap:10px}
+.legend svg{width:26px;height:26px;flex:none;margin:-4px -4px -4px -6px}
+.mapside{position:relative;align-self:start}
+.mapwrap{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:var(--ar,1.8);min-height:380px;max-height:84vh;background:linear-gradient(160deg,#0c2659 0%,#0a1f4d 60%,#081a40 100%);border:1px solid var(--line)}
+.mapwrap>svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.mapwrap>svg:active{cursor:grabbing}
+.mctl{position:absolute;left:16px;top:16px;display:flex;gap:6px}
+.mctl button,.zoom button{font:500 13.5px "Source Sans 3",sans-serif;color:var(--soft);background:rgba(7,22,52,.6);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;backdrop-filter:blur(6px)}
+.mctl button[aria-pressed=true]{color:#fff;border-color:var(--line2)}
+.zoom{position:absolute;right:16px;top:16px;flex-direction:column;display:flex;gap:6px}
+.zoom button{width:34px;height:34px;padding:0;font-size:18px;border-radius:50%}
+
+.mk{cursor:pointer}
+.mk .hit{fill:transparent}
+.lbl{font:500 11.5px "Source Sans 3",sans-serif;fill:rgba(255,255,255,.78);paint-order:stroke;stroke:#0b2353;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.lbl.on{fill:#fff;font-weight:700;font-size:13px}
+@keyframes pulse{from{r:7;opacity:.9}to{r:18;opacity:0}}
+.pulse{animation:pulse 1.6s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:.5}}
+.panel{position:absolute;top:12px;right:12px;bottom:12px;width:min(420px,calc(100% - 24px));background:rgba(7,22,52,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;overflow-y:auto;padding:22px 22px 28px}
+.close{position:sticky;top:0;float:right;margin:-8px -8px 0 0;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:rgba(7,22,52,.9);color:var(--soft);font-size:18px;cursor:pointer;line-height:1}
+.fhead{display:flex;gap:14px;align-items:center}
+.fhead img{width:42px;height:42px;object-fit:contain;flex:none}
+.fhead h2{font-size:26px;font-weight:800}
+.fhead .sub{color:var(--mute);font-size:14.5px;margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.tag.or{color:var(--gold);border-color:rgba(243,207,107,.45)}
+.tag.or svg{width:12px;height:12px;fill:var(--gold)}
+.tag.int{border-style:dashed;color:var(--cyan)}
+.photo{margin-top:16px;aspect-ratio:16/7;border-radius:10px;background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.01));border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:13.5px}
+.blk{margin-top:24px}
+.blk h3{font:600 12.5px "Source Sans 3",sans-serif;letter-spacing:.02em;color:var(--mute);margin-bottom:10px}
+dl{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px 12px;margin:0;font-size:15px}
+dt{color:var(--mute)}
+dd{margin:0;overflow-wrap:anywhere}
+.na{color:var(--mute);font-style:italic}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.figs div{padding:12px 0 10px}
+.figs div+div{padding-left:12px;border-left:1px solid var(--line)}
+.figs b{display:block;font:600 22px/1.1 Archivo,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.figs span{font-size:12.5px;color:var(--mute);line-height:1.25;display:block;margin-top:3px}
+.spec{margin-top:16px;display:grid;gap:12px}
+.spec .r{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;font-size:14px;align-items:center}
+.spec .r>span{color:var(--mute)}
+.spec .v{color:var(--soft);font-size:13.5px;white-space:nowrap;text-align:right}
+.meter{height:3px;border-radius:2px;background:rgba(255,255,255,.1);display:flex;overflow:hidden}
+.meter i{display:block;height:100%}
+details{margin-top:18px;border-top:1px solid var(--line)}
+details>summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--soft)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:500;color:var(--mute);font-size:13px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.yes{color:var(--cyan)}
+.no{color:rgba(255,255,255,.3)}
+.internal{border:1px dashed rgba(243,207,107,.5);border-radius:10px;padding:12px 14px;font-size:14px}
+.internal ul{margin:8px 0 0;padding-left:18px;color:var(--soft)}
+.tsec{padding-block:24px 48px}
+.thd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.thd h2{font-size:30px;font-weight:800}
+.thd p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:600 14.5px "Source Sans 3",sans-serif;border-radius:8px;padding:9px 16px;cursor:pointer;border:1px solid var(--line2);background:transparent;color:#fff;min-height:40px}
+.btn.main{background:#fff;color:#071634;border-color:#fff}
+#tbl th[data-k]{cursor:pointer;user-select:none}
+#tbl th[aria-sort]{color:#fff}
+#tbl th[aria-sort]::after{content:" ↓";color:var(--cyan)}
+#tbl th[aria-sort=ascending]::after{content:" ↑"}
+#tbl tbody tr{cursor:pointer}
+#tbl tbody tr:hover{background:rgba(255,255,255,.04)}
+#tbl tbody tr.sel{background:rgba(95,211,255,.08)}
+#tbl tfoot td{font-weight:700;border-bottom:0;color:#fff}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:10px;vertical-align:1px}
+.modal{position:fixed;inset:0;background:rgba(3,10,26,.7);display:grid;place-items:center;z-index:20;padding:16px}
+.modal>div{background:#0b2353;border:1px solid var(--line);border-radius:16px;max-width:520px;width:100%;padding:24px;max-height:90vh;overflow:auto}
+.modal h2{font-size:24px;font-weight:800}
+.opt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.opt label{border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600;font-size:14.5px;display:flex;flex-direction:column;gap:2px}
+.opt label:has(input:checked){border-color:var(--cyan);background:rgba(95,211,255,.08)}
+.opt input{position:absolute;opacity:0}
+.opt small{font-weight:400;color:var(--mute)}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.msg{font-size:14px;color:var(--soft);margin-top:12px;min-height:1.4em}
+.foot{color:var(--mute);font-size:13.5px;padding-block:0 32px}
+@media(max-width:980px){.panel{position:static;width:auto;margin-top:12px;backdrop-filter:none;background:rgba(7,22,52,.6)}.kpis{grid-template-columns:repeat(3,auto)}.mapside.open .mapwrap{border-radius:18px}}
+@media(max-width:600px){.mapwrap{aspect-ratio:auto;height:58vh;min-height:360px}.legend{left:10px;bottom:10px;gap:4px 12px;padding:6px 10px;max-width:calc(100% - 20px)}.fbar .count{margin-left:0;width:100%}}
+@media(max-width:600px){.mctl{right:58px;flex-wrap:wrap}.mctl button{white-space:nowrap;padding:5px 10px;font-size:13px}.logos img{height:24px}.logos .lkz{height:29px}.brand .acts{width:100%}.brand .acts .btn{flex:1}.legend{font-size:13px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-left:0;border-left:0;border-top:1px solid var(--line)}.figs div:nth-child(4){border-top:1px solid var(--line)}.opt{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:7px 6px}}
+</style>
+
+<header class="brand pad"><div class="logos"><img src="cv-white.png" alt="Cinéville" class="lcv"><img src="kz-white.png" alt="Katorza" class="lkz"></div><div class="acts"><button class="btn main" data-act="exp">Exporter / imprimer</button></div></header>
+<section class="hero pad">
+  <div class="head">
+    <div class="top">
+      <h1>Nos cinémas</h1>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <div class="fbar"><div class="filters" id="filters"></div><button class="pill" id="fReset" hidden>Réinitialiser</button><span class="count" id="count"></span></div>
+  <div class="mapside">
+    <div class="mapwrap" id="mapbox">
+      <svg id="map" role="img" aria-label="Carte des cinémas"></svg>
+      <div class="mctl"><button id="vFr" aria-pressed="true">Tout le réseau</button><button id="vOuest" aria-pressed="false">Grand Ouest</button><button id="vNames" aria-pressed="true">Noms des villes</button></div>
+      <div class="zoom"><button id="zin" aria-label="Zoomer">+</button><button id="zout" aria-label="Dézoomer">−</button></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <aside class="panel" id="panel" hidden></aside>
+  </div>
+</section>
+
+<section class="tsec pad">
+  <div class="thd">
+    <div><h2 id="thd">Toutes les salles</h2><p>Cliquez sur une ligne pour ouvrir la fiche du cinéma.</p></div>
+    <div class="acts"><button class="btn main" data-act="exp">Exporter / imprimer</button></div>
+  </div>
+  <div class="tw"><table id="tbl"></table></div>
+</section>
+<p class="foot pad" id="foot"></p>
+
+<div class="modal" id="modal" hidden>
+  <div role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">Exporter</h2>
+    <p style="margin:6px 0 0;color:var(--mute);font-size:14.5px">L'export reprend les filtres en cours.</p>
+    <div class="opt">
+      <label><input type="radio" name="c" value="map">Carte seule<small>une page</small></label>
+      <label><input type="radio" name="c" value="tbl">Tableau seul<small>une page</small></label>
+      <label><input type="radio" name="c" value="both" checked>Les deux<small>sur une page</small></label>
+    </div>
+    <div class="opt">
+      <label><input type="radio" name="v" value="res" checked>Zone du réseau</label>
+      <label><input type="radio" name="v" value="cur">Cadrage actuel</label>
+      <label><input type="radio" name="v" value="fr">France entière</label>
+    </div>
+    <div class="mrow">
+      <button class="btn main" id="ePdf">Document à imprimer (PDF)</button>
+      <button class="btn" id="ePng">Image de la carte (PNG)</button>
+      <button class="btn" id="eCsv">Tableau (CSV / Excel)</button>
+    </div>
+    <p class="msg" id="emsg"></p>
+    <div class="mrow" style="justify-content:flex-end;margin-top:4px"><button class="btn" id="eClose">Fermer</button></div>
+  </div>
+</div>
+
+<script type="application/json" id="data">__CIN__</script>
+<script src="d3.min.js"></script>
+<script>
+{
+const CIN=JSON.parse(document.getElementById('data').textContent);
+const PIC={C:'data:image/png;base64,__CPNG__',K:'data:image/svg+xml;base64,__KSVG__'};
+const STAR='__STAR__';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('fr-FR');
+const dec=n=>n==null||n===''?'':Number(n).toLocaleString('fr-FR',{maximumFractionDigits:2});
+const isK=c=>c.type==='Art et Essai';
+const pic=c=>isK(c)?PIC.K:PIC.C;
+const COL=c=>isK(c)?'#FFDD00':'#5FD3FF';
+const starSvg=`<svg viewBox="128 0 92 100" aria-hidden="true"><path d="${STAR}"/></svg>`;
+const REGS=[...new Set(CIN.map(c=>c.region))].sort();
+const ENS=[...new Set(CIN.map(c=>c.enseigne))].sort((a,b)=>a==='Cinéville'?-1:b==='Cinéville'?1:a.localeCompare(b));
+const F0={type:'',enseigne:'',region:'',orium:false,laser:false,atmos:false,d3:false,hfr:false,k4:false,min:0};
+let showNames=true,F={...F0},sel=null,internal=false,sortK='nom',sortD=1,dlNs=null,hov=null;
+
+/* points lumineux */
+const DEFS=`<defs><radialGradient id="gC"><stop offset="0" stop-color="#5FD3FF" stop-opacity=".55"/><stop offset="1" stop-color="#5FD3FF" stop-opacity="0"/></radialGradient><radialGradient id="gK"><stop offset="0" stop-color="#FFDD00" stop-opacity=".5"/><stop offset="1" stop-color="#FFDD00" stop-opacity="0"/></radialGradient><radialGradient id="gSea" cx="70%" cy="20%" r="90%"><stop offset="0" stop-color="#0f2e6b"/><stop offset="1" stop-color="#071634"/></radialGradient></defs>`;
+function dotSvg(c,on){
+  const g=isK(c)?'gK':'gC';
+  let s=`<circle r="${on?17:11}" fill="url(#${g})" opacity="${c.integ?.3:on?1:.75}"/>`;
+  if(isK(c))s+=`<image href="${PIC.K}" x="${on?-7.5:-5.6}" y="${on?-8.6:-6.4}" width="${on?15:11.2}" height="${on?17.1:12.8}"/>`;
+  else s+=`<image href="${PIC.C}" x="${on?-9:-7}" y="${on?-9:-7}" width="${on?18:14}" height="${on?18:14}"${c.integ?' opacity=".4"':''}/>`;
+  if(c.orium)s+=`<svg x="${on?5:3.5}" y="${on?-14:-11.5}" width="${on?9:7.5}" height="${on?10:8.2}" viewBox="128 0 92 100"><path fill="#F3CF6B" d="${STAR}"/></svg>`;
+  return s;
+}
+const legendItem=(c,l)=>`<span><svg viewBox="-11 -11 22 22">${dotSvg(c,false)}</svg>${l}</span>`;
+
+/* filtres */
+const fil=document.getElementById('filters');
+const opt=(v,l,cur)=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(l)}</option>`;
+function drawFilters(){
+  fil.innerHTML=`<select id="fType" aria-label="Type">${opt('','Tous les types',F.type)}${opt('Généraliste','Généraliste',F.type)}${opt('Art et Essai','Art et Essai',F.type)}</select>`+
+  `<select id="fEns" aria-label="Enseigne">${opt('','Toutes les enseignes',F.enseigne)}${ENS.map(e=>opt(e,e,F.enseigne)).join('')}</select>`+
+  `<select id="fReg" aria-label="Région">${opt('','Toutes les régions',F.region)}${REGS.map(e=>opt(e,e,F.region)).join('')}</select>`+
+  `<select id="fMin" aria-label="Nombre d'écrans">${[0,5,6,8,10,12].map(n=>opt(String(n),n?n+' écrans et plus':"Tous les nombres d'écrans",String(F.min))).join('')}</select>`+
+  [['orium','Orium'],['laser','Laser'],['k4','4K'],['atmos','Atmos'],['d3','3D'],['hfr','HFR']].map(([k,l])=>`<button class="pill" data-f="${k}" aria-pressed="${F[k]}">${l}</button>`).join('');
+  fil.querySelector('#fType').onchange=e=>{F.type=e.target.value;update()};
+  fil.querySelector('#fEns').onchange=e=>{F.enseigne=e.target.value;update()};
+  fil.querySelector('#fReg').onchange=e=>{F.region=e.target.value;update()};
+  fil.querySelector('#fMin').onchange=e=>{F.min=+e.target.value;update()};
+  fil.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{F[b.dataset.f]=!F[b.dataset.f];b.setAttribute('aria-pressed',F[b.dataset.f]);update()});
+}
+document.getElementById('fReset').onclick=()=>{F={...F0};drawFilters();update()};
+const pass=c=>(!F.type||c.type===F.type)&&(!F.enseigne||c.enseigne===F.enseigne)&&(!F.region||c.region===F.region)&&(!F.orium||c.orium)&&(!F.laser||c.laser)&&(!F.k4||c.k4)&&(!F.atmos||c.atmos)&&(!F.d3||c.d3)&&(!F.hfr||c.hfr)&&c.salles>=F.min;
+const vis=()=>CIN.filter(pass);
+const filtersLabel=()=>{const a=[];if(F.type)a.push(F.type);if(F.enseigne)a.push(F.enseigne);if(F.region)a.push(F.region);if(F.min)a.push(F.min+' écrans et plus');[['orium','Orium'],['laser','laser'],['k4','4K'],['atmos','Atmos'],['d3','3D'],['hfr','HFR']].forEach(([k,l])=>F[k]&&a.push(l));return a.join(', ')};
+
+function kpis(list){
+  const s=k=>list.reduce((a,c)=>a+c[k],0);
+  document.getElementById('kpis').innerHTML=[[list.length,'cinémas'],[s('salles'),'salles'],[fmt(s('fauteuils')),'fauteuils'],[s('laser'),'salles laser'],[s('atmos'),'salles Atmos'],[list.filter(c=>c.orium).length,'labellisés Orium']].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+}
+
+/* carte */
+const svgEl=document.getElementById('map'),box=document.getElementById('mapbox');
+let PAYS=null,FR=null,proj=null,path=null,T=d3.zoomIdentity,W=0,H=0,view='ouest';
+const zoom=d3.zoom().scaleExtent([.6,40]).on('zoom',e=>{T=e.transform;drawMarkers()});
+d3.select(svgEl).call(zoom).on('dblclick.zoom',null);
+svgEl.addEventListener('click',e=>{if(!e.target.closest('.mk')&&sel)closeFiche()});
+function setupProj(){W=box.clientWidth;H=box.clientHeight;proj=d3.geoConicConformal().parallels([44,49]).rotate([-3,0]).fitExtent([[20,20],[W-20,H-20]],FR);path=d3.geoPath(proj)}
+function panelW(w){return (!document.getElementById('panel').hidden&&window.innerWidth>980)?Math.min(420,w-24)+12:0}
+function viewFor(kind,w,h,reserve){
+  const pts=kind==='fr'?CIN:CIN.filter(c=>c.lon<1.5&&c.lat<49);
+  const xy=pts.map(c=>proj([c.lon,c.lat]));
+  const x0=d3.min(xy,p=>p[0]),x1=d3.max(xy,p=>p[0]),y0=d3.min(xy,p=>p[1]),y1=d3.max(xy,p=>p[1]);
+  const aw=w-(reserve||0),m=kind==='fr'?60:80,k=Math.min((aw-2*m)/(x1-x0),(h-2*m)/(y1-y0),12);
+  return d3.zoomIdentity.translate(aw/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k);
+}
+function layout(list,t){
+  const P=list.map(c=>{const p=t.apply(proj([c.lon,c.lat]));return {c,x:p[0],y:p[1],ox:p[0],oy:p[1]}});
+  const R=16;
+  for(let it=0;it<40;it++){let mv=false;
+    for(let a=0;a<P.length;a++)for(let b=a+1;b<P.length;b++){
+      let dx=P[b].x-P[a].x,dy=P[b].y-P[a].y,d=Math.hypot(dx,dy);
+      if(d<R){mv=true;if(d<.01){dx=Math.cos(a*2.4);dy=Math.sin(a*2.4);d=1}const push=(R-d)/2;P[a].x-=dx/d*push;P[a].y-=dy/d*push;P[b].x+=dx/d*push;P[b].y+=dy/d*push}}
+    if(!mv)break}
+  return P;
+}
+function labelsSvg(P,opts){
+  const boxes=P.map(p=>[p.x-8,p.y-8,p.x+8,p.y+8]);
+  const hit=r=>boxes.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]);
+  const st=opts.ex?` style="font:500 12px Arial,sans-serif;fill:rgba(255,255,255,.8)"`:'';
+  let out='';const doneV=new Set();
+  const order=P.slice().sort((a,b)=>(b.c.id===opts.sel)-(a.c.id===opts.sel)||(b.c.id===opts.hov)-(a.c.id===opts.hov)||b.c.salles-a.c.salles);
+  order.forEach(p=>{
+    const c=p.c,on=c.id===opts.sel||c.id===opts.hov;
+    if(!opts.all&&!on)return;
+    if(!on&&doneV.has(c.ville))return;
+    const t=c.ville;
+    const w=t.length*(on?7.2:5.9)+4,h=14;
+    for(const [x,y,an] of [[p.x+11,p.y-h/2,'start'],[p.x-11-w,p.y-h/2,'end'],[p.x-w/2,p.y-11-h,'middle'],[p.x-w/2,p.y+10,'middle']]){
+      const r=[x,y,x+w,y+h];
+      if(r[0]<4||r[2]>opts.w-4||(!on&&hit(r)))continue;
+      boxes.push(r);doneV.add(c.ville);
+      out+=`<text class="lbl${on?' on':''}" x="${(an==='start'?x:an==='end'?x+w:x+w/2).toFixed(1)}" y="${(y+11).toFixed(1)}" text-anchor="${an}"${st}>${esc(t)}</text>`;
+      break;
+    }
+  });
+  return out;
+}
+function baseSvg(t,ex){
+  return `<g transform="translate(${t.x},${t.y}) scale(${t.k})">${PAYS.features.map(f=>{const fr=f.properties.A3==='FRA';return `<path d="${path(f)}" fill="${fr?'#14407f':'#0f3166'}" fill-opacity="${fr?1:.55}" stroke="${fr?'rgba(160,200,255,.35)':'rgba(160,200,255,.14)'}" stroke-width="${ex?(fr?1:.6)/t.k:(fr?1:.6)}" ${ex?'':'vector-effect="non-scaling-stroke"'} stroke-linejoin="round"/>`}).join('')}</g>`;
+}
+function drawBase(){svgEl.innerHTML=DEFS+baseSvg(d3.zoomIdentity,false).replace('<g ','<g id="gb" ')+'<g id="gl"></g><g id="gm"></g>'}
+let lastP=[];
+function drawLabels(){const gl=svgEl.querySelector('#gl');if(gl)gl.innerHTML=labelsSvg(lastP,{w:W,all:showNames,sel,hov})}
+function drawMarkers(){
+  if(!PAYS)return;
+  svgEl.querySelector('#gb').setAttribute('transform',`translate(${T.x},${T.y}) scale(${T.k})`);
+  const list=vis();lastP=layout(list,T);
+  drawLabels();
+  const gm=svgEl.querySelector('#gm');
+  gm.innerHTML=lastP.map(p=>`<g class="mk" data-id="${esc(p.c.id)}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})"><circle class="hit" r="11"/>${dotSvg(p.c,p.c.id===sel)}</g>`).join('');
+  gm.querySelectorAll('.mk').forEach(m=>{m.addEventListener('click',e=>{e.stopPropagation();openFiche(m.dataset.id)});m.addEventListener('mouseenter',()=>{hov=m.dataset.id;drawLabels()});m.addEventListener('mouseleave',()=>{hov=null;drawLabels()})});
+}
+function goView(k){view=k;document.getElementById('vOuest').setAttribute('aria-pressed',k==='ouest');document.getElementById('vFr').setAttribute('aria-pressed',k==='fr');d3.select(svgEl).transition().duration(700).call(zoom.transform,viewFor(k,W,H,panelW(W)))}
+document.getElementById('vOuest').onclick=()=>goView('ouest');
+document.getElementById('vFr').onclick=()=>goView('fr');
+document.getElementById('vNames').onclick=e=>{showNames=!showNames;e.target.setAttribute('aria-pressed',showNames);drawLabels()};
+document.getElementById('zin').onclick=()=>d3.select(svgEl).transition().call(zoom.scaleBy,1.6);
+document.getElementById('zout').onclick=()=>d3.select(svgEl).transition().call(zoom.scaleBy,1/1.6);
+document.getElementById('legend').innerHTML=legendItem({type:'Généraliste'},'Cinéville et généralistes')+legendItem({type:'Art et Essai'},'Art et Essai')+legendItem({type:'Généraliste',orium:true},'Label Orium (éclat doré)')+legendItem({type:'Généraliste',integ:true},"En cours d'intégration");
+
+/* fiche */
+const panel=document.getElementById('panel');
+const yn=b=>b?'<span class="yes">Oui</span>':'<span class="no">Non</span>';
+const val=v=>v?esc(v):'<span class="na">à compléter</span>';
+const meter=(parts,n)=>`<div class="meter">${parts.map(([v,col])=>`<i style="width:${n?v/n*100:0}%;background:${col}"></i>`).join('')}</div>`;
+function fiche(c){
+  const n=c.salles,xen=n-c.laser,k2=n-c.k4,oth=n-c.atmos-c.s71-c.s51;
+  const son=[c.atmos&&c.atmos+' Atmos',c.s71&&c.s71+' en 7.1',c.s51&&c.s51+' en 5.1',oth&&oth+' autre'].filter(Boolean).join(' · ');
+  return `<button class="close" id="close" aria-label="Fermer">×</button>
+  <div class="fhead"><img src="${pic(c)}" alt="" style="${c.integ?'opacity:.4':''}"><div><h2>${esc(c.nom)}</h2><div class="sub">${esc(c.ville)} · ${esc(c.region)}</div></div></div>
+  <div class="tags"><span class="tag">${esc(c.enseigne)}</span><span class="tag">${esc(c.type)}</span>${c.orium?`<span class="tag or">${starSvg}Orium</span>`:''}${c.integ?`<span class="tag int">En cours d'intégration</span>`:''}</div>
+  <div class="photo">Photo à venir</div>
+  <div class="blk"><h3>Infos pratiques</h3><dl>
+    <dt>Adresse</dt><dd>${c.adresse?esc(c.adresse)+'<br>'+esc(c.cp)+' '+esc(c.commune):'<span class="na">à compléter</span>'}</dd>
+    <dt>Téléphone</dt><dd>${val(c.tel)}</dd>
+    <dt>Mail</dt><dd>${c.mail?`<a href="mailto:${esc(c.mail)}">${esc(c.mail)}</a>`:'<span class="na">à compléter</span>'}</dd>
+    <dt>Site web</dt><dd>${/^https:\/\//.test(c.web)?`<a href="${esc(c.web)}">${esc(c.web)}</a>`:val(c.web)}</dd>
+  </dl></div>
+  <div class="blk"><h3>Technique</h3>
+    <div class="figs"><div><b>${n}</b><span>salles</span></div><div><b>${fmt(c.fauteuils)}</b><span>fauteuils</span></div><div><b>${dec(c.maxw)} m</b><span>plus grand écran</span></div><div><b>${c.maxf}</b><span>places, plus grande salle</span></div></div>
+    <div class="spec">
+      <div class="r"><span>Projection</span>${meter([[c.laser,'#5FD3FF'],[xen,'rgba(95,211,255,.3)']],n)}<div class="v">${c.laser} laser · ${xen} xénon</div></div>
+      <div class="r"><span>Résolution</span>${meter([[c.k4,'#fff'],[k2,'rgba(255,255,255,.3)']],n)}<div class="v">${c.k4} en 4K · ${k2} en 2K</div></div>
+      <div class="r"><span>Son</span>${meter([[c.atmos,'#F3CF6B'],[c.s71,'#5FD3FF'],[c.s51,'rgba(95,211,255,.35)'],[oth,'rgba(255,255,255,.15)']],n)}<div class="v">${son}</div></div>
+      <div class="r"><span>HFR</span>${meter([[c.hfr,'#5FD3FF']],n)}<div class="v">${c.hfr} sur ${n}</div></div>
+      <div class="r"><span>3D</span>${meter([[c.d3,'#5FD3FF']],n)}<div class="v">${c.d3} sur ${n}</div></div>
+    </div>
+    <details><summary>Détail salle par salle</summary><div class="tw"><table>
+      <thead><tr><th>Salle</th><th class="num">Places</th><th class="num">Écran (m)</th><th>Projecteur</th><th>Rés.</th><th>Laser</th><th>3D</th><th>HFR</th><th>Son</th><th>Processeur</th><th>Serveur</th><th class="num">Ratio</th><th class="num">Gain</th><th>Audio-desc.</th></tr></thead>
+      <tbody>${c.detail.map(s=>`<tr><td>${esc(s.n)}</td><td class="num">${esc(s.f)}</td><td class="num">${s.lw?dec(s.lw)+' × '+dec(s.lh):''}</td><td>${esc(s.proj)}</td><td>${esc(s.res)}</td><td>${yn(s.laser)}</td><td>${yn(s.d3)}</td><td>${yn(s.hfr)}</td><td>${esc(s.son)}</td><td>${esc(s.proc)}</td><td>${esc(s.srv)}</td><td class="num">${dec(s.ratio)}</td><td class="num">${dec(s.gain)}</td><td>${esc(s.ad)}</td></tr>`).join('')}</tbody></table></div></details>
+  </div>`;
+}
+function openFiche(id,scroll){
+  const c=CIN.find(x=>x.id===id);if(!c)return;
+  const was=panel.hidden;
+  sel=id;panel.innerHTML=fiche(c);panel.hidden=false;panel.scrollTop=0;
+  panel.querySelector('#close').onclick=closeFiche;
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+  if(window.innerWidth>980){
+    const p=T.apply(proj([c.lon,c.lat])),pw=panelW(W);
+    if(p[0]>W-pw-40||p[0]<40||p[1]<40||p[1]>H-40){const t=d3.zoomIdentity.translate((W-pw)/2-T.k*proj([c.lon,c.lat])[0],H/2-T.k*proj([c.lon,c.lat])[1]).scale(T.k);d3.select(svgEl).transition().duration(600).call(zoom.transform,t)}
+    else drawMarkers();
+    if(scroll)box.scrollIntoView({behavior:'smooth',block:'center'});
+  }else{drawMarkers();if(scroll!==false)panel.scrollIntoView({behavior:'smooth'})}
+  drawTable();
+}
+function closeFiche(){sel=null;panel.hidden=true;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}drawMarkers();drawTable()}
+
+/* tableau */
+const COLS=[['nom','Cinéma'],['ville','Ville'],['enseigne','Enseigne'],['type','Type'],['orium','Orium'],['salles','Salles',1],['fauteuils','Fauteuils',1],['laser','Laser',1],['k4','4K',1],['hfr','HFR',1],['d3','3D',1],['atmos','Atmos',1],['maxw','Plus grand écran (m)',1]];
+const sorted=list=>list.slice().sort((a,b)=>{const x=a[sortK],y=b[sortK];return (typeof x==='string'?x.localeCompare(y,'fr'):x-y)*sortD});
+const cell=(c,k)=>k==='orium'?(c.orium?'Oui':''):k==='fauteuils'?fmt(c[k]):k==='maxw'?dec(c[k]):esc(c[k]);
+function drawTable(){
+  const list=sorted(vis()),s=k=>list.reduce((a,c)=>a+c[k],0);
+  document.getElementById('thd').textContent=list.length===CIN.length?'Toutes les salles':`${list.length} cinéma${list.length>1?'s':''} sélectionné${list.length>1?'s':''}`;
+  document.getElementById('tbl').innerHTML=`<thead><tr>${COLS.map(([k,l,n])=>`<th class="${n?'num':''}" data-k="${k}"${sortK===k?` aria-sort="${sortD>0?'ascending':'descending'}"`:''}>${l}</th>`).join('')}</tr></thead>
+  <tbody>${list.map(c=>`<tr data-id="${esc(c.id)}"${c.id===sel?' class="sel"':''}>${COLS.map(([k,l,n])=>`<td class="${n?'num':''}">${k==='nom'?`<span class="dot" style="background:${c.integ?'transparent;border:1px dashed '+COL(c):COL(c)}"></span>`+esc(c.nom)+(c.integ?' <span class="no">· en intégration</span>':''):cell(c,k)}</td>`).join('')}</tr>`).join('')}</tbody>
+  <tfoot><tr><td>Total</td><td></td><td></td><td></td><td></td>${['salles','fauteuils','laser','k4','hfr','d3','atmos'].map(k=>`<td class="num">${fmt(s(k))}</td>`).join('')}<td></td></tr></tfoot>`;
+  document.querySelectorAll('#tbl th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=COLS.find(c=>c[0]===k)[2]?-1:1}drawTable()});
+  document.querySelectorAll('#tbl tbody tr').forEach(tr=>tr.onclick=()=>openFiche(tr.dataset.id,true));
+}
+function update(){
+  const list=vis(),s=k=>list.reduce((a,c)=>a+c[k],0);
+  document.getElementById('count').textContent=list.length===CIN.length?'':`${list.length} / ${CIN.length} cinémas`;
+  document.getElementById('fReset').hidden=!filtersLabel();
+  if(sel&&!list.find(c=>c.id===sel)){sel=null;panel.hidden=true}
+  kpis(list);drawMarkers();drawTable();
+}
+
+/* exports */
+const modal=document.getElementById('modal'),emsg=document.getElementById('emsg');
+document.querySelectorAll('[data-act=exp]').forEach(b=>b.onclick=()=>{modal.hidden=false;emsg.textContent=''});
+document.getElementById('eClose').onclick=()=>modal.hidden=true;
+modal.onclick=e=>{if(e.target===modal)modal.hidden=true};
+const choice=n=>document.querySelector(`input[name=${n}]:checked`).value;
+function exportMap(w,h){
+  let tt;
+  const cv=choice('v');
+  if(cv==='res')tt=viewFor('fr',w,h,0);
+  else if(cv==='fr'){const b=path.bounds(FR),k=Math.min((w-60)/(b[1][0]-b[0][0]),(h-60)/(b[1][1]-b[0][1]));tt=d3.zoomIdentity.translate(w/2-k*(b[0][0]+b[1][0])/2,h/2-k*(b[0][1]+b[1][1])/2).scale(k)}
+  else{const pw=panelW(W),vw=W-pw,sc=Math.min(w/vw,h/H),k2=T.k*sc,cx=(vw/2-T.x)/T.k,cy=(H/2-T.y)/T.k;tt=d3.zoomIdentity.translate(w/2-k2*cx,h/2-k2*cy).scale(k2)}
+  const P=layout(vis(),tt);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${DEFS}<rect width="${w}" height="${h}" fill="url(#gSea)"/>${baseSvg(tt,true)}${labelsSvg(P,{w,all:true,ex:1})}${P.map(p=>`<g transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})">${dotSvg(p.c,false)}</g>`).join('')}</svg>`;
+}
+const legendExport=()=>`<div class="lg"><span><img src="${PIC.C}">Cinéville et généralistes</span><span><img src="${PIC.K}" style="background:#0b2353;border-radius:3px;padding:1px">Art et Essai</span><span><b style="display:inline-grid;place-items:center;width:14px;height:14px;background:#0b2353;border-radius:3px">${starSvg.replace('<svg','<svg width="9" height="10" fill="#F3CF6B"')}</b>Label Orium</span><span><img src="${PIC.C}" style="opacity:.4">En intégration</span></div>`;
+function tableHtml(list){
+  const s=k=>list.reduce((a,c)=>a+c[k],0);
+  return `<table><thead><tr>${COLS.map(([k,l,n])=>`<th class="${n?'num':''}">${l}</th>`).join('')}</tr></thead><tbody>${sorted(list).map(c=>`<tr>${COLS.map(([k,l,n])=>`<td class="${n?'num':''}">${k==='nom'?esc(c.nom)+(c.integ?' (en intégration)':''):cell(c,k)}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td></td><td></td><td></td><td></td>${['salles','fauteuils','laser','k4','hfr','d3','atmos'].map(k=>`<td class="num">${fmt(s(k))}</td>`).join('')}<td></td></tr></tfoot></table>`;
+}
+async function save(filename,data){
+  emsg.textContent='Préparation…';
+  try{const dl=dlNs||(dlNs=await window.claude?.use?.('downloads'));
+    if(!dl){emsg.textContent="L'enregistrement de fichiers n'est pas disponible ici. Ouvrez la page dans claude.ai sur un ordinateur.";return}
+    await dl.save({filename,data});emsg.textContent='Fichier enregistré : '+filename;
+  }catch(e){emsg.textContent=e&&e.code==='declined'?'Enregistrement annulé.':"Le fichier n'a pas pu être enregistré ("+(e&&e.code||'erreur')+')'}
+}
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const todayFr=()=>new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+document.getElementById('ePdf').onclick=()=>{
+  const c=choice('c'),list=vis(),fl=filtersLabel(),both=c==='both';
+  const map=c!=='tbl'?exportMap(both?1000:1500,both?760:980):'';
+  const doc=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Nos cinémas – ${todayFr()}</title><style>
+@page{size:A4 landscape;margin:10mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font:11px/1.4 Arial,Helvetica,sans-serif;color:#0e1726;margin:0}
+.bar{background:#f2f5fa;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:14px}.bar button{font:600 14px Arial;padding:8px 14px;border:0;border-radius:6px;background:#071634;color:#fff;cursor:pointer}
+h1{font-size:22px;margin:0;color:#071634;letter-spacing:-.02em}.sub{color:#5b6676;margin:2px 0 10px}
+.wrap{display:${both?'grid':'block'};grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+svg{width:100%;height:auto;border-radius:8px;display:block}
+table{border-collapse:collapse;width:100%;font-size:${both?'8.5px':'11px'}}th,td{padding:${both?'2.5px 3px':'4px 6px'};border-bottom:1px solid #e3e8ef;text-align:left;white-space:nowrap}th{color:#5b6676;font-weight:normal}.num{text-align:right}tfoot td{font-weight:700}
+.lg{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:10px;color:#3b475a}.lg span{display:flex;align-items:center;gap:6px}.lg img{width:14px;height:14px;object-fit:contain}
+@media print{.bar{display:none}}</style></head><body><div class="bar"><button onclick="window.print()">Imprimer / enregistrer en PDF</button><span>Format A4 paysage conseillé.</span></div>
+<div style="padding:10px 4px"><h1>Nos cinémas</h1><div class="sub">${list.length} cinémas · ${list.reduce((a,x)=>a+x.salles,0)} salles · ${fmt(list.reduce((a,x)=>a+x.fauteuils,0))} fauteuils${fl?' · Filtres : '+esc(fl):''} · ${todayFr()}</div>
+<div class="wrap">${map?'<div>'+map+legendExport()+'</div>':''}${c!=='map'?'<div>'+tableHtml(list)+'</div>':''}</div></div></body></html>`;
+  save(`nos-cinemas-${c==='map'?'carte':c==='tbl'?'tableau':'carte-tableau'}-${today()}.html`,doc);
+};
+document.getElementById('ePng').onclick=()=>{
+  const s=exportMap(2000,1400);emsg.textContent='Préparation…';
+  const img=new Image();
+  img.onload=()=>{const cv=document.createElement('canvas');cv.width=2000;cv.height=1400;cv.getContext('2d').drawImage(img,0,0);cv.toBlob(b=>save(b?`carte-cinemas-${today()}.png`:`carte-cinemas-${today()}.svg`,b||s),'image/png')};
+  img.onerror=()=>save(`carte-cinemas-${today()}.svg`,s);
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+};
+document.getElementById('eCsv').onclick=()=>{
+  const q=v=>{v=String(v??'');return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const Hd=['Cinéma','Ville','Enseigne','Type','Région','Orium','Statut','Adresse','Code postal','Commune','Téléphone','Mail','Site web','Salles','Fauteuils','Laser','4K','HFR','3D','Atmos','7.1','5.1','Plus grande salle','Plus grand écran (m)'];
+  const rows=sorted(vis()).map(c=>[c.nom,c.ville,c.enseigne,c.type,c.region,c.orium?'Oui':'Non',c.statut,c.adresse,c.cp,c.commune,c.tel,c.mail,c.web,c.salles,c.fauteuils,c.laser,c.k4,c.hfr,c.d3,c.atmos,c.s71,c.s51,c.maxf,dec(c.maxw)]);
+  save(`salles-cineville-${today()}.csv`,'﻿'+[Hd,...rows].map(r=>r.map(q).join(';')).join('\r\n'));
+};
+
+/* démarrage */
+const minS=Math.min(...CIN.map(c=>c.salles)),maxS=Math.max(...CIN.map(c=>c.salles));
+document.getElementById('foot').textContent=`Source : référentiel des salles, données au __MAJ__. Positions sur la carte approximatives (centre de la commune).`;
+drawFilters();kpis(CIN);drawTable();
+fetch('pays.json').then(r=>r.json()).then(g=>{
+  PAYS=g;FR=g.features.find(f=>f.properties.A3==='FRA');
+  const tp=d3.geoConicConformal().parallels([44,49]).rotate([-3,0]).fitSize([1000,1000],FR),xy=CIN.map(c=>tp([c.lon,c.lat]));
+  const dx=d3.max(xy,p=>p[0])-d3.min(xy,p=>p[0]),dy=d3.max(xy,p=>p[1])-d3.min(xy,p=>p[1]);
+  box.style.setProperty('--ar',((dx*1.1+120)/(dy*1.1+120)).toFixed(3));
+  setupProj();drawBase();view='fr';
+  const v0=viewFor('fr',W,H,0);zoom.scaleExtent([v0.k*.85,v0.k*12]).translateExtent([[(-v0.x)/v0.k-150,(-v0.y)/v0.k-150],[(W-v0.x)/v0.k+150,(H-v0.y)/v0.k+150]]);
+  d3.select(svgEl).call(zoom.transform,v0);
+  const h=location.hash.slice(1);if(h&&CIN.find(c=>c.id===h))openFiche(h,false);
+  const ro=new ResizeObserver(()=>{if(Math.abs(box.clientWidth-W)>2||Math.abs(box.clientHeight-H)>2){setupProj();drawBase();d3.select(svgEl).call(zoom.transform,viewFor(view,W,H,panelW(W)))}});ro.observe(box);
+}).catch(e=>{console.error(e);svgEl.outerHTML='<p style="padding:20px">Le fond de carte n\'a pas pu être chargé.</p>'});
+}
+</script>

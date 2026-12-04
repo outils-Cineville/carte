@@ -1,0 +1,63 @@
+name: Publier la carte
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # toutes les heures (à hh:17, heure UTC)
+  workflow_dispatch:        # bouton « Run workflow » pour publier tout de suite
+  push:
+    branches: [main]
+
+permissions:
+  contents: write   # pour enregistrer l'instantané des données publiées
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les outils
+        run: pip install -r requirements.txt
+
+      - name: Lire le référentiel et générer la page
+        env:
+          GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+          REFERENTIEL_ID: ${{ secrets.REFERENTIEL_ID }}
+        run: python generer.py
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploiement
+        uses: actions/deploy-pages@v4
+
+      # Garde une trace publique de ce qui est en ligne, et évite que GitHub ne mette
+      # la tâche horaire en pause (il le fait après 60 jours sans activité sur le dépôt).
+      - name: Enregistrer l'instantané si les données ont changé (ou une fois par mois)
+        run: |
+          git config user.name "carte-auto"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add donnees-publiees.json
+          derniere=$(git log -1 --format=%ct)
+          if ! git diff --cached --quiet; then
+            git commit -m "Données mises à jour depuis le référentiel"
+          elif [ $(( $(date +%s) - derniere )) -gt $(( 30 * 86400 )) ]; then
+            date -u +%FT%TZ > derniere-verification.txt
+            git add derniere-verification.txt
+            git commit -m "Vérification mensuelle (aucun changement)"
+          fi
+          git push || echo "Rien à enregistrer"
