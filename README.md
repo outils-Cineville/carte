@@ -12,6 +12,7 @@ jamais publié). Il suffit de modifier le référentiel : la carte suit dans l'h
 - Nouveau cinéma : ajouter une ligne dans « Cinémas » (avec Commune et Code postal) et ses salles dans
   « Salles (détail) ». Sa position est trouvée automatiquement (Base Adresse Nationale), ou prise dans
   les colonnes Latitude / Longitude si elles sont remplies.
+- Photo d'un cinéma : coller un lien dans la colonne « Lien photos » de l'onglet Cinémas (lien web, ou lien Google Drive partagé « tous les utilisateurs disposant du lien »). Sans lien, pas d'emplacement photo.
 - Publier tout de suite : onglet **Actions** › « Publier la carte » › **Run workflow**.
 
 Réglages (une seule fois) : secrets `GOOGLE_SA_KEY` (clé JSON du compte de service Google, lecture seule)

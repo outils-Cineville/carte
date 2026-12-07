@@ -47,9 +47,8 @@ select option{background:#0b2353;color:#fff}
 .legend span{display:flex;align-items:center;gap:10px}
 .legend svg{width:26px;height:26px;flex:none;margin:-4px -4px -4px -6px}
 .mapside{position:relative;align-self:start}
-.mapwrap{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:var(--ar,1.8);min-height:380px;max-height:84vh;background:linear-gradient(160deg,#0c2659 0%,#0a1f4d 60%,#081a40 100%);border:1px solid var(--line)}
-.mapwrap>svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
-.mapwrap>svg:active{cursor:grabbing}
+.mapwrap{position:relative;width:100%;border-radius:18px;overflow:hidden;aspect-ratio:var(--ar,1.8);min-height:380px;max-height:84vh;background:linear-gradient(160deg,#0c2659 0%,#0a1f4d 60%,#081a40 100%);border:1px solid var(--line)}
+.mapwrap>svg{position:absolute;inset:0;width:100%;height:100%;cursor:default;touch-action:manipulation}
 .mctl{position:absolute;left:16px;top:16px;display:flex;gap:6px}
 .mctl button,.zoom button{font:500 13.5px "Source Sans 3",sans-serif;color:var(--soft);background:rgba(7,22,52,.6);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;backdrop-filter:blur(6px)}
 .mctl button[aria-pressed=true]{color:#fff;border-color:var(--line2)}
@@ -132,9 +131,28 @@ th{font-weight:500;color:var(--mute);font-size:13px}
 .mrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .msg{font-size:14px;color:var(--soft);margin-top:12px;min-height:1.4em}
 .foot{color:var(--mute);font-size:13.5px;padding-block:0 32px}
-@media(max-width:980px){.panel{position:static;width:auto;margin-top:12px;backdrop-filter:none;background:rgba(7,22,52,.6)}.kpis{grid-template-columns:repeat(3,auto)}.mapside.open .mapwrap{border-radius:18px}}
+@media(max-width:980px){.mapside{width:100%;justify-self:stretch}.panel{top:8px;right:8px;bottom:8px;left:8px;width:auto;background:rgba(7,22,52,.94)}.kpis{grid-template-columns:repeat(3,auto)}.mapside.open .mapwrap{border-radius:18px}}
 @media(max-width:600px){.mapwrap{aspect-ratio:auto;height:58vh;min-height:360px}.legend{left:10px;bottom:10px;gap:4px 12px;padding:6px 10px;max-width:calc(100% - 20px)}.fbar .count{margin-left:0;width:100%}}
-@media(max-width:600px){.mctl{right:58px;flex-wrap:wrap}.mctl button{white-space:nowrap;padding:5px 10px;font-size:13px}.logos img{height:24px}.logos .lkz{height:29px}.brand .acts{width:100%}.brand .acts .btn{flex:1}.legend{font-size:13px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-left:0;border-left:0;border-top:1px solid var(--line)}.figs div:nth-child(4){border-top:1px solid var(--line)}.opt{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:7px 6px}}
+@media(max-width:600px){.mctl{right:16px;flex-wrap:wrap}.mctl button{white-space:nowrap;padding:5px 10px;font-size:13px}.logos img{height:24px}.logos .lkz{height:29px}.brand .acts{width:100%}.brand .acts .btn{flex:1}.legend{font-size:13px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-left:0;border-left:0;border-top:1px solid var(--line)}.figs div:nth-child(4){border-top:1px solid var(--line)}.opt{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:7px 6px}}
+
+.pv{position:fixed;inset:0;z-index:30;background:#1a2438;display:flex;flex-direction:column}
+.pvbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px max(16px,2vw);background:#071634;border-bottom:1px solid var(--line)}
+.pvt{display:flex;flex-direction:column;margin-right:auto}.pvt b{font:800 18px Archivo,sans-serif}.pvt span{font-size:13px;color:var(--mute)}
+.seg{display:flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden}.seg button{font:600 14px "Source Sans 3",sans-serif;color:var(--soft);background:transparent;border:0;padding:9px 13px;min-height:40px;cursor:pointer}.seg button+button{border-left:1px solid var(--line)}.seg button[aria-pressed=true]{background:#fff;color:#071634}.seg[aria-disabled=true]{opacity:.35;pointer-events:none}
+.pvact{display:flex;flex-wrap:wrap;gap:8px}.pvbar .msg{width:100%;margin:0;min-height:0}.pvbar .msg:empty{display:none}
+.pvpages{flex:1;overflow:auto;padding:24px 16px 40px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.shw{flex:none;width:calc(297mm*var(--k,1));height:calc(210mm*var(--k,1))}.shw .sheet{transform:scale(var(--k,1));transform-origin:0 0;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.sheet{width:297mm;height:210mm;background:#fff;color:#0e1726;font-family:"Source Sans 3",Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sh-head{background:linear-gradient(115deg,#071634,#0d2a63);color:#fff;padding:6mm 11mm;display:flex;align-items:center;gap:5mm}
+.sh-head img{height:7.5mm;width:auto}.sh-head .lk{height:9mm}.sh-head i{width:.3mm;height:8mm;background:rgba(255,255,255,.3)}
+.sh-head .tt{margin-left:auto;text-align:right}.sh-head .tt b{display:block;font:800 19pt/1.05 Archivo,Arial,sans-serif}.sh-head .tt span{font-size:9pt;color:#c3d2ea}
+.sh-figs{display:flex;gap:9mm;padding:5mm 11mm 0}.sh-figs div{display:flex;flex-direction:column}.sh-figs b{font:800 16pt/1.1 Archivo,Arial,sans-serif;color:#071634}.sh-figs span{font-size:8pt;color:#5b6676}
+.sh-body{flex:1;min-height:0;padding:4mm 11mm 0;display:flex;flex-direction:column}
+.sh-map{flex:1;min-height:0;border-radius:3mm;overflow:hidden;background:#0a1f4d}.sh-map svg{width:100%;height:100%;display:block}
+.sh-lg{display:flex;flex-wrap:wrap;gap:3mm 7mm;padding-top:3mm;font-size:8.5pt;color:#3b475a}.sh-lg span{display:flex;align-items:center;gap:2mm}.sh-lg img{width:4mm;height:4mm;object-fit:contain}.sh-lg .kb{background:#0b2353;border-radius:.8mm;padding:.3mm}
+.sh-tbl{border-collapse:collapse;width:100%;font-size:var(--fs,9pt)}.sh-tbl th,.sh-tbl td{padding:var(--pd,1.2mm) 2mm;text-align:left;white-space:nowrap;color:#0e1726;border-bottom:0;line-height:1.25}.sh-tbl th{font-weight:700;color:#071634;border-bottom:.5mm solid #071634}.sh-tbl tbody tr:nth-child(even){background:#f1f4f9}.sh-tbl .num{text-align:right;font-variant-numeric:tabular-nums}.sh-tbl tfoot td{font-weight:700;border-top:.4mm solid #071634}.sh-tbl .sh-int{color:#5b6676;font-style:italic}
+.sh-foot{display:flex;justify-content:space-between;gap:6mm;padding:3mm 11mm 5mm;font-size:7.5pt;color:#6b7686}
+@media print{@page{size:A4 landscape;margin:0}html,body{background:#fff!important}body>*:not(#pv){display:none!important}#pv{position:static;display:block;background:none}.pvbar{display:none!important}.pvpages{display:block;padding:0;overflow:visible}.shw{width:auto;height:auto}.shw .sheet{transform:none;box-shadow:none;break-after:page}.shw:last-child .sheet{break-after:auto}}
 </style>
 
 <header class="brand pad"><div class="logos"><img src="cv-white.png" alt="Cinéville" class="lcv"><img src="kz-white.png" alt="Katorza" class="lkz"></div><div class="acts"><button class="btn main" data-act="exp">Exporter / imprimer</button></div></header>
@@ -150,7 +168,7 @@ th{font-weight:500;color:var(--mute);font-size:13px}
     <div class="mapwrap" id="mapbox">
       <svg id="map" role="img" aria-label="Carte des cinémas"></svg>
       <div class="mctl"><button id="vFr" aria-pressed="true">Tout le réseau</button><button id="vOuest" aria-pressed="false">Grand Ouest</button><button id="vNames" aria-pressed="true">Noms des villes</button></div>
-      <div class="zoom"><button id="zin" aria-label="Zoomer">+</button><button id="zout" aria-label="Dézoomer">−</button></div>
+      
       <div class="legend" id="legend"></div>
     </div>
     <aside class="panel" id="panel" hidden></aside>
@@ -166,28 +184,15 @@ th{font-weight:500;color:var(--mute);font-size:13px}
 </section>
 <p class="foot pad" id="foot"></p>
 
-<div class="modal" id="modal" hidden>
-  <div role="dialog" aria-modal="true" aria-labelledby="mt">
-    <h2 id="mt">Exporter</h2>
-    <p style="margin:6px 0 0;color:var(--mute);font-size:14.5px">L'export reprend les filtres en cours.</p>
-    <div class="opt">
-      <label><input type="radio" name="c" value="map">Carte seule<small>une page</small></label>
-      <label><input type="radio" name="c" value="tbl">Tableau seul<small>une page</small></label>
-      <label><input type="radio" name="c" value="both" checked>Les deux<small>sur une page</small></label>
-    </div>
-    <div class="opt">
-      <label><input type="radio" name="v" value="res" checked>Zone du réseau</label>
-      <label><input type="radio" name="v" value="cur">Cadrage actuel</label>
-      <label><input type="radio" name="v" value="fr">France entière</label>
-    </div>
-    <div class="mrow">
-      <button class="btn main" id="ePdf">Document à imprimer (PDF)</button>
-      <button class="btn" id="ePng">Image de la carte (PNG)</button>
-      <button class="btn" id="eCsv">Tableau (CSV / Excel)</button>
-    </div>
+<div class="pv" id="pv" hidden>
+  <div class="pvbar">
+    <div class="pvt"><b>Aperçu avant impression</b><span id="pvinfo">A4 paysage</span></div>
+    <div class="seg" role="group" aria-label="Contenu"><button data-c="map">Carte</button><button data-c="tbl">Tableau</button><button data-c="both">Les deux</button></div>
+    <div class="seg" role="group" aria-label="Cadrage de la carte" id="segv"><button data-v="res">Tout le réseau</button><button data-v="ouest">Grand Ouest</button><button data-v="fr">France entière</button></div>
+    <div class="pvact"><button class="btn main" id="ePrint">Imprimer / PDF</button><button class="btn" id="ePng">Image PNG</button><button class="btn" id="eCsv">Tableau Excel</button><button class="btn" id="eClose">Fermer</button></div>
     <p class="msg" id="emsg"></p>
-    <div class="mrow" style="justify-content:flex-end;margin-top:4px"><button class="btn" id="eClose">Fermer</button></div>
   </div>
+  <div class="pvpages" id="pvpages"></div>
 </div>
 
 <script type="application/json" id="data">__CIN__</script>
@@ -214,7 +219,7 @@ const DEFS=`<defs><radialGradient id="gC"><stop offset="0" stop-color="#5FD3FF" 
 function dotSvg(c,on){
   const g=isK(c)?'gK':'gC';
   let s=`<circle r="${on?17:11}" fill="url(#${g})" opacity="${c.integ?.3:on?1:.75}"/>`;
-  if(isK(c))s+=`<image href="${PIC.K}" x="${on?-7.5:-5.6}" y="${on?-8.6:-6.4}" width="${on?15:11.2}" height="${on?17.1:12.8}"/>`;
+  if(isK(c))s+=`<image href="${PIC.K}" x="${on?-9:-7}" y="${on?-10.3:-8}" width="${on?18:14}" height="${on?20.6:16}"/>`;
   else s+=`<image href="${PIC.C}" x="${on?-9:-7}" y="${on?-9:-7}" width="${on?18:14}" height="${on?18:14}"${c.integ?' opacity=".4"':''}/>`;
   if(c.orium)s+=`<svg x="${on?5:3.5}" y="${on?-14:-11.5}" width="${on?9:7.5}" height="${on?10:8.2}" viewBox="128 0 92 100"><path fill="#F3CF6B" d="${STAR}"/></svg>`;
   return s;
@@ -250,7 +255,7 @@ function kpis(list){
 const svgEl=document.getElementById('map'),box=document.getElementById('mapbox');
 let PAYS=null,FR=null,proj=null,path=null,T=d3.zoomIdentity,W=0,H=0,view='ouest';
 const zoom=d3.zoom().scaleExtent([.6,40]).on('zoom',e=>{T=e.transform;drawMarkers()});
-d3.select(svgEl).call(zoom).on('dblclick.zoom',null);
+d3.select(svgEl).property('__zoom',d3.zoomIdentity); // carte figée : pas de zoom ni déplacement à la main
 svgEl.addEventListener('click',e=>{if(!e.target.closest('.mk')&&sel)closeFiche()});
 function setupProj(){W=box.clientWidth;H=box.clientHeight;proj=d3.geoConicConformal().parallels([44,49]).rotate([-3,0]).fitExtent([[20,20],[W-20,H-20]],FR);path=d3.geoPath(proj)}
 function panelW(w){return (!document.getElementById('panel').hidden&&window.innerWidth>980)?Math.min(420,w-24)+12:0}
@@ -263,7 +268,7 @@ function viewFor(kind,w,h,reserve){
 }
 function layout(list,t){
   const P=list.map(c=>{const p=t.apply(proj([c.lon,c.lat]));return {c,x:p[0],y:p[1],ox:p[0],oy:p[1]}});
-  const R=16;
+  const R=21;
   for(let it=0;it<40;it++){let mv=false;
     for(let a=0;a<P.length;a++)for(let b=a+1;b<P.length;b++){
       let dx=P[b].x-P[a].x,dy=P[b].y-P[a].y,d=Math.hypot(dx,dy);
@@ -308,12 +313,10 @@ function drawMarkers(){
   gm.innerHTML=lastP.map(p=>`<g class="mk" data-id="${esc(p.c.id)}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})"><circle class="hit" r="11"/>${dotSvg(p.c,p.c.id===sel)}</g>`).join('');
   gm.querySelectorAll('.mk').forEach(m=>{m.addEventListener('click',e=>{e.stopPropagation();openFiche(m.dataset.id)});m.addEventListener('mouseenter',()=>{hov=m.dataset.id;drawLabels()});m.addEventListener('mouseleave',()=>{hov=null;drawLabels()})});
 }
-function goView(k){view=k;document.getElementById('vOuest').setAttribute('aria-pressed',k==='ouest');document.getElementById('vFr').setAttribute('aria-pressed',k==='fr');d3.select(svgEl).transition().duration(700).call(zoom.transform,viewFor(k,W,H,panelW(W)))}
+function goView(k){view=k;document.getElementById('vOuest').setAttribute('aria-pressed',k==='ouest');document.getElementById('vFr').setAttribute('aria-pressed',k==='fr');d3.select(svgEl).transition().duration(1100).ease(d3.easeCubicInOut).call(zoom.transform,viewFor(k,W,H,panelW(W)))}
 document.getElementById('vOuest').onclick=()=>goView('ouest');
 document.getElementById('vFr').onclick=()=>goView('fr');
 document.getElementById('vNames').onclick=e=>{showNames=!showNames;e.target.setAttribute('aria-pressed',showNames);drawLabels()};
-document.getElementById('zin').onclick=()=>d3.select(svgEl).transition().call(zoom.scaleBy,1.6);
-document.getElementById('zout').onclick=()=>d3.select(svgEl).transition().call(zoom.scaleBy,1/1.6);
 document.getElementById('legend').innerHTML=legendItem({type:'Généraliste'},'Cinéville et généralistes')+legendItem({type:'Art et Essai'},'Art et Essai')+legendItem({type:'Généraliste',orium:true},'Label Orium (éclat doré)')+legendItem({type:'Généraliste',integ:true},"En cours d'intégration");
 
 /* fiche */
@@ -327,7 +330,7 @@ function fiche(c){
   return `<button class="close" id="close" aria-label="Fermer">×</button>
   <div class="fhead"><img src="${pic(c)}" alt="" style="${c.integ?'opacity:.4':''}"><div><h2>${esc(c.nom)}</h2><div class="sub">${esc(c.ville)} · ${esc(c.region)}</div></div></div>
   <div class="tags"><span class="tag">${esc(c.enseigne)}</span><span class="tag">${esc(c.type)}</span>${c.orium?`<span class="tag or">${starSvg}Orium</span>`:''}${c.integ?`<span class="tag int">En cours d'intégration</span>`:''}</div>
-  <div class="photo">Photo à venir</div>
+  ${/^photos\/[a-z0-9-]+\.jpg$/.test(c.photo||'')?`<img class="photo" src="${esc(c.photo)}" alt="" style="width:100%;object-fit:cover">`:''}
   <div class="blk"><h3>Infos pratiques</h3><dl>
     <dt>Adresse</dt><dd>${c.adresse?esc(c.adresse)+'<br>'+esc(c.cp)+' '+esc(c.commune):'<span class="na">à compléter</span>'}</dd>
     <dt>Téléphone</dt><dd>${val(c.tel)}</dd>
@@ -355,11 +358,9 @@ function openFiche(id,scroll){
   panel.querySelector('#close').onclick=closeFiche;
   try{history.replaceState(null,'','#'+id)}catch(e){}
   if(window.innerWidth>980){
-    const p=T.apply(proj([c.lon,c.lat])),pw=panelW(W);
-    if(p[0]>W-pw-40||p[0]<40||p[1]<40||p[1]>H-40){const t=d3.zoomIdentity.translate((W-pw)/2-T.k*proj([c.lon,c.lat])[0],H/2-T.k*proj([c.lon,c.lat])[1]).scale(T.k);d3.select(svgEl).transition().duration(600).call(zoom.transform,t)}
-    else drawMarkers();
+    drawMarkers();
     if(scroll)box.scrollIntoView({behavior:'smooth',block:'center'});
-  }else{drawMarkers();if(scroll!==false)panel.scrollIntoView({behavior:'smooth'})}
+  }else{drawMarkers();if(scroll!==false)box.scrollIntoView({behavior:'smooth',block:'nearest'})}
   drawTable();
 }
 function closeFiche(){sel=null;panel.hidden=true;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}drawMarkers();drawTable()}
@@ -386,57 +387,91 @@ function update(){
 }
 
 /* exports */
-const modal=document.getElementById('modal'),emsg=document.getElementById('emsg');
-document.querySelectorAll('[data-act=exp]').forEach(b=>b.onclick=()=>{modal.hidden=false;emsg.textContent=''});
-document.getElementById('eClose').onclick=()=>modal.hidden=true;
-modal.onclick=e=>{if(e.target===modal)modal.hidden=true};
-const choice=n=>document.querySelector(`input[name=${n}]:checked`).value;
-function exportMap(w,h){
+const MAJ='__MAJ__',TITLE=document.title,SHEETCSS=".sheet{width:297mm;height:210mm;background:#fff;color:#0e1726;font-family:\"Source Sans 3\",Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}\n.sh-head{background:linear-gradient(115deg,#071634,#0d2a63);color:#fff;padding:6mm 11mm;display:flex;align-items:center;gap:5mm}\n.sh-head img{height:7.5mm;width:auto}.sh-head .lk{height:9mm}.sh-head i{width:.3mm;height:8mm;background:rgba(255,255,255,.3)}\n.sh-head .tt{margin-left:auto;text-align:right}.sh-head .tt b{display:block;font:800 19pt/1.05 Archivo,Arial,sans-serif}.sh-head .tt span{font-size:9pt;color:#c3d2ea}\n.sh-figs{display:flex;gap:9mm;padding:5mm 11mm 0}.sh-figs div{display:flex;flex-direction:column}.sh-figs b{font:800 16pt/1.1 Archivo,Arial,sans-serif;color:#071634}.sh-figs span{font-size:8pt;color:#5b6676}\n.sh-body{flex:1;min-height:0;padding:4mm 11mm 0;display:flex;flex-direction:column}\n.sh-map{flex:1;min-height:0;border-radius:3mm;overflow:hidden;background:#0a1f4d}.sh-map svg{width:100%;height:100%;display:block}\n.sh-lg{display:flex;flex-wrap:wrap;gap:3mm 7mm;padding-top:3mm;font-size:8.5pt;color:#3b475a}.sh-lg span{display:flex;align-items:center;gap:2mm}.sh-lg img{width:4mm;height:4mm;object-fit:contain}.sh-lg .kb{background:#0b2353;border-radius:.8mm;padding:.3mm}\n.sh-tbl{border-collapse:collapse;width:100%;font-size:var(--fs,9pt)}.sh-tbl th,.sh-tbl td{padding:var(--pd,1.2mm) 2mm;text-align:left;white-space:nowrap;color:#0e1726;border-bottom:0;line-height:1.25}.sh-tbl th{font-weight:700;color:#071634;border-bottom:.5mm solid #071634}.sh-tbl tbody tr:nth-child(even){background:#f1f4f9}.sh-tbl .num{text-align:right;font-variant-numeric:tabular-nums}.sh-tbl tfoot td{font-weight:700;border-top:.4mm solid #071634}.sh-tbl .sh-int{color:#5b6676;font-style:italic}\n.sh-foot{display:flex;justify-content:space-between;gap:6mm;padding:3mm 11mm 5mm;font-size:7.5pt;color:#6b7686}\n";
+const pv=document.getElementById('pv'),pvpages=document.getElementById('pvpages'),emsg=document.getElementById('emsg');
+let pvC='map',pvV='res';
+const inClaude=()=>!!(window.claude&&window.claude.use);
+function exportMap(w,h,cv){
   let tt;
-  const cv=choice('v');
-  if(cv==='res')tt=viewFor('fr',w,h,0);
+  if(cv==='ouest')tt=viewFor('ouest',w,h,0);
   else if(cv==='fr'){const b=path.bounds(FR),k=Math.min((w-60)/(b[1][0]-b[0][0]),(h-60)/(b[1][1]-b[0][1]));tt=d3.zoomIdentity.translate(w/2-k*(b[0][0]+b[1][0])/2,h/2-k*(b[0][1]+b[1][1])/2).scale(k)}
-  else{const pw=panelW(W),vw=W-pw,sc=Math.min(w/vw,h/H),k2=T.k*sc,cx=(vw/2-T.x)/T.k,cy=(H/2-T.y)/T.k;tt=d3.zoomIdentity.translate(w/2-k2*cx,h/2-k2*cy).scale(k2)}
+  else tt=viewFor('fr',w,h,0);
   const P=layout(vis(),tt);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${DEFS}<rect width="${w}" height="${h}" fill="url(#gSea)"/>${baseSvg(tt,true)}${labelsSvg(P,{w,all:true,ex:1})}${P.map(p=>`<g transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})">${dotSvg(p.c,false)}</g>`).join('')}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">${DEFS}<rect width="${w}" height="${h}" fill="url(#gSea)"/>${baseSvg(tt,true)}${labelsSvg(P,{w,all:true,ex:1})}${P.map(p=>`<g transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})">${dotSvg(p.c,false)}</g>`).join('')}</svg>`;
 }
-const legendExport=()=>`<div class="lg"><span><img src="${PIC.C}">Cinéville et généralistes</span><span><img src="${PIC.K}" style="background:#0b2353;border-radius:3px;padding:1px">Art et Essai</span><span><b style="display:inline-grid;place-items:center;width:14px;height:14px;background:#0b2353;border-radius:3px">${starSvg.replace('<svg','<svg width="9" height="10" fill="#F3CF6B"')}</b>Label Orium</span><span><img src="${PIC.C}" style="opacity:.4">En intégration</span></div>`;
-function tableHtml(list){
+const logoCache={};
+function logoURI(sel){
+  if(logoCache[sel])return logoCache[sel];
+  const im=document.querySelector(sel);
+  try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);return logoCache[sel]=c.toDataURL('image/png')}catch(e){return im.src}
+}
+function sheetHead(sub){
+  return `<div class="sh-head"><img src="${logoURI('.lcv')}" alt="Cinéville"><i></i><img class="lk" src="${logoURI('.lkz')}" alt="Katorza"><div class="tt"><b>Nos cinémas</b><span>${esc(sub)}</span></div></div>`;
+}
+function sheetFoot(n,tot){
+  const fl=filtersLabel();
+  return `<div class="sh-foot"><span>Source : référentiel des salles Cinéville, données au ${esc(MAJ)}.${fl?' Filtres : '+esc(fl)+'.':''} Positions approximatives (centre de la commune).</span><span>${tot>1?`Page ${n} / ${tot}`:''}</span></div>`;
+}
+function sheetFigs(list){
   const s=k=>list.reduce((a,c)=>a+c[k],0);
-  return `<table><thead><tr>${COLS.map(([k,l,n])=>`<th class="${n?'num':''}">${l}</th>`).join('')}</tr></thead><tbody>${sorted(list).map(c=>`<tr>${COLS.map(([k,l,n])=>`<td class="${n?'num':''}">${k==='nom'?esc(c.nom)+(c.integ?' (en intégration)':''):cell(c,k)}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td></td><td></td><td></td><td></td>${['salles','fauteuils','laser','k4','hfr','d3','atmos'].map(k=>`<td class="num">${fmt(s(k))}</td>`).join('')}<td></td></tr></tfoot></table>`;
+  const f=[[list.length,'cinémas'],[s('salles'),'salles'],[fmt(s('fauteuils')),'fauteuils'],[s('laser'),'salles laser'],[s('atmos'),'salles Atmos'],[list.filter(c=>c.orium).length,'labellisés Orium']];
+  return `<div class="sh-figs">${f.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>`;
 }
-async function save(filename,data){
+const legendSheet=()=>`<div class="sh-lg"><span><img src="${PIC.C}">Cinéville et généralistes</span><span><img class="kb" src="${PIC.K}">Art et Essai</span><span><b class="kb" style="display:inline-grid;place-items:center;width:4mm;height:4mm">${starSvg.replace('<svg','<svg width="9" height="10" fill="#F3CF6B"')}</b>Label Orium</span><span><img src="${PIC.C}" style="opacity:.4">En cours d'intégration</span></div>`;
+function tableSheet(list){
+  const s=k=>list.reduce((a,c)=>a+c[k],0);
+  return `<table class="sh-tbl"><thead><tr>${COLS.map(([k,l,nn])=>`<th class="${nn?'num':''}">${l}</th>`).join('')}</tr></thead><tbody>${sorted(list).map(c=>`<tr>${COLS.map(([k,l,nn])=>`<td class="${nn?'num':''}">${k==='nom'?esc(c.nom)+(c.integ?' <span class="sh-int">(en intégration)</span>':''):cell(c,k)}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td></td><td></td><td></td><td></td>${['salles','fauteuils','laser','k4','hfr','d3','atmos'].map(k=>`<td class="num">${fmt(s(k))}</td>`).join('')}<td></td></tr></tfoot></table>`;
+}
+function buildPages(){
+  const list=vis(),pages=[],tot=pvC==='both'?2:1,date=todayFr();
+  if(pvC!=='tbl')pages.push(`<div class="sheet">${sheetHead('Le réseau · '+date)}${sheetFigs(list)}<div class="sh-body"><div class="sh-map">${exportMap(1500,640,pvV)}</div>${legendSheet()}</div>${sheetFoot(1,tot)}</div>`);
+  if(pvC!=='map')pages.push(`<div class="sheet">${sheetHead('Les salles · '+date)}${pvC==='tbl'?sheetFigs(list):''}<div class="sh-body">${tableSheet(list)}</div>${sheetFoot(tot,tot)}</div>`);
+  return pages;
+}
+function fitPages(){
+  const avail=pvpages.clientWidth-32,k=Math.min(1,avail/(297*96/25.4));
+  pvpages.style.setProperty('--k',k.toFixed(4));
+}
+function renderPv(){
+  document.querySelectorAll('#pv [data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===pvC));
+  document.querySelectorAll('#pv [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===pvV));
+  document.getElementById('segv').setAttribute('aria-disabled',pvC==='tbl');
+  const pages=buildPages();
+  document.getElementById('pvinfo').textContent=`A4 paysage · ${pages.length} page${pages.length>1?'s':''} · reprend les filtres en cours`;
+  pvpages.innerHTML=pages.map(p=>`<div class="shw">${p}</div>`).join('');
+  pvpages.querySelectorAll('.sh-tbl').forEach(tb=>{const box=tb.parentNode;let fs=10.5,pd=1.6;tb.style.setProperty('--fs',fs+'pt');tb.style.setProperty('--pd',pd+'mm');while(tb.offsetHeight>box.clientHeight-4&&fs>5.5){fs-=.25;pd=Math.max(.4,pd-.08);tb.style.setProperty('--fs',fs+'pt');tb.style.setProperty('--pd',pd.toFixed(2)+'mm')}});
+  pvpages.querySelectorAll('.sh-map').forEach(m=>{const w=m.offsetWidth,h=m.offsetHeight;if(w&&h)m.innerHTML=exportMap(1500,Math.round(1500*h/w),pvV)});
+  fitPages();
+}
+const pvRO=new ResizeObserver(fitPages);pvRO.observe(pvpages);
+document.querySelectorAll('[data-act=exp]').forEach(b=>b.onclick=()=>{pvV=view==='ouest'?'ouest':'res';pv.hidden=false;emsg.textContent='';document.body.style.overflow='hidden';renderPv()});
+const closePv=()=>{pv.hidden=true;document.body.style.overflow=''};
+document.getElementById('eClose').onclick=closePv;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pv.hidden)closePv()});
+document.querySelectorAll('#pv [data-c]').forEach(b=>b.onclick=()=>{pvC=b.dataset.c;renderPv()});
+document.querySelectorAll('#pv [data-v]').forEach(b=>b.onclick=()=>{pvV=b.dataset.v;renderPv()});
+async function save(filename,data,type){
   emsg.textContent='Préparation…';
-  if(!(window.claude&&window.claude.use)){
-    try{const blob=data instanceof Blob?data:new Blob([data],{type:/\.html$/.test(filename)?'text/html;charset=utf-8':/\.csv$/.test(filename)?'text/csv;charset=utf-8':'image/svg+xml'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);emsg.textContent='Fichier téléchargé : '+filename}
+  if(!inClaude()){
+    try{const blob=data instanceof Blob?data:new Blob([data],{type:type||'text/plain;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);emsg.textContent='Fichier téléchargé : '+filename}
     catch(e){emsg.textContent="Le fichier n'a pas pu être téléchargé."}
     return;
   }
-  try{const dl=dlNs||(dlNs=await window.claude?.use?.('downloads'));
+  try{const dl=dlNs||(dlNs=await window.claude.use('downloads'));
     if(!dl){emsg.textContent="L'enregistrement de fichiers n'est pas disponible ici. Ouvrez la page dans claude.ai sur un ordinateur.";return}
     await dl.save({filename,data});emsg.textContent='Fichier enregistré : '+filename;
   }catch(e){emsg.textContent=e&&e.code==='declined'?'Enregistrement annulé.':"Le fichier n'a pas pu être enregistré ("+(e&&e.code||'erreur')+')'}
 }
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const todayFr=()=>new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-document.getElementById('ePdf').onclick=()=>{
-  const c=choice('c'),list=vis(),fl=filtersLabel(),both=c==='both';
-  const map=c!=='tbl'?exportMap(both?1000:1500,both?760:980):'';
-  const doc=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Nos cinémas – ${todayFr()}</title><style>
-@page{size:A4 landscape;margin:10mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font:11px/1.4 Arial,Helvetica,sans-serif;color:#0e1726;margin:0}
-.bar{background:#f2f5fa;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:14px}.bar button{font:600 14px Arial;padding:8px 14px;border:0;border-radius:6px;background:#071634;color:#fff;cursor:pointer}
-h1{font-size:22px;margin:0;color:#071634;letter-spacing:-.02em}.sub{color:#5b6676;margin:2px 0 10px}
-.wrap{display:${both?'grid':'block'};grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
-svg{width:100%;height:auto;border-radius:8px;display:block}
-table{border-collapse:collapse;width:100%;font-size:${both?'8.5px':'11px'}}th,td{padding:${both?'2.5px 3px':'4px 6px'};border-bottom:1px solid #e3e8ef;text-align:left;white-space:nowrap}th{color:#5b6676;font-weight:normal}.num{text-align:right}tfoot td{font-weight:700}
-.lg{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:10px;color:#3b475a}.lg span{display:flex;align-items:center;gap:6px}.lg img{width:14px;height:14px;object-fit:contain}
-@media print{.bar{display:none}}</style></head><body><div class="bar"><button onclick="window.print()">Imprimer / enregistrer en PDF</button><span>Format A4 paysage conseillé.</span></div>
-<div style="padding:10px 4px"><h1>Nos cinémas</h1><div class="sub">${list.length} cinémas · ${list.reduce((a,x)=>a+x.salles,0)} salles · ${fmt(list.reduce((a,x)=>a+x.fauteuils,0))} fauteuils${fl?' · Filtres : '+esc(fl):''} · ${todayFr()}</div>
-<div class="wrap">${map?'<div>'+map+legendExport()+'</div>':''}${c!=='map'?'<div>'+tableHtml(list)+'</div>':''}</div></div></body></html>`;
-  save(`nos-cinemas-${c==='map'?'carte':c==='tbl'?'tableau':'carte-tableau'}-${today()}.html`,doc);
+document.getElementById('ePrint').onclick=()=>{
+  const name=`nos-cinemas-${pvC==='map'?'carte':pvC==='tbl'?'tableau':'carte-et-tableau'}-${today()}`;
+  if(!inClaude()){emsg.textContent='Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF » pour obtenir un PDF.';document.title=name;setTimeout(()=>{window.print();document.title=TITLE},50);return}
+  const doc=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${name}</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#1a2438}.bar{font:600 15px Arial,sans-serif;padding:12px 16px;background:#071634;color:#fff;display:flex;gap:12px;align-items:center}.bar button{font:700 15px Arial;padding:9px 16px;border:0;border-radius:8px;background:#fff;color:#071634;cursor:pointer}.pg{display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px}.sheet{box-shadow:0 10px 30px rgba(0,0,0,.4)}${SHEETCSS}@media print{@page{size:A4 landscape;margin:0}body{background:#fff}.bar{display:none}.pg{display:block;padding:0}.sheet{box-shadow:none;break-after:page}.sheet:last-child{break-after:auto}}</style></head><body><div class="bar"><button onclick="window.print()">Imprimer / enregistrer en PDF</button><span>A4 paysage, marges : aucune.</span></div><div class="pg">${buildPages().join('')}</div></body></html>`;
+  save(name+'.html',doc,'text/html;charset=utf-8');
 };
 document.getElementById('ePng').onclick=()=>{
-  const s=exportMap(2000,1400);emsg.textContent='Préparation…';
+  const s=exportMap(2000,1400,pvV);emsg.textContent='Préparation…';
   const img=new Image();
   img.onload=()=>{const cv=document.createElement('canvas');cv.width=2000;cv.height=1400;cv.getContext('2d').drawImage(img,0,0);cv.toBlob(b=>save(b?`carte-cinemas-${today()}.png`:`carte-cinemas-${today()}.svg`,b||s),'image/png')};
   img.onerror=()=>save(`carte-cinemas-${today()}.svg`,s);

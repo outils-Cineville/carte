@@ -14,6 +14,8 @@ Règles de confidentialité :
   - les colonnes « Remarques », « À vérifier » et « Évolution prévue » ne sont pas publiées.
 """
 import base64, csv, datetime, io, json, os, re, shutil, sys, unicodedata, urllib.parse, urllib.request
+
+SESSION_DRIVE = None  # session authentifiée (compte de service), si disponible
 from zoneinfo import ZoneInfo
 
 import openpyxl
@@ -57,6 +59,8 @@ def telecharger_referentiel():
     cred = service_account.Credentials.from_service_account_info(
         cle, scopes=['https://www.googleapis.com/auth/drive.readonly'])
     s = AuthorizedSession(cred)
+    global SESSION_DRIVE
+    SESSION_DRIVE = s
     base = 'https://www.googleapis.com/drive/v3/files/' + fid
     meta = s.get(base, params={'fields': 'mimeType,name,modifiedTime', 'supportsAllDrives': 'true'})
     if meta.status_code == 404:
@@ -136,6 +140,32 @@ def geocoder(adresse, cp, commune):
     return None
 
 
+def telecharger_photo(url, dest):
+    """Télécharge la photo d'un cinéma (lien web ou lien Google Drive), la réduit et l'enregistre en JPEG."""
+    from PIL import Image
+    m = re.search(r'drive\.google\.com/(?:file/d/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)', url)
+    try:
+        if m and SESSION_DRIVE is not None:
+            r = SESSION_DRIVE.get('https://www.googleapis.com/drive/v3/files/' + m.group(1),
+                                  params={'alt': 'media', 'supportsAllDrives': 'true'})
+            if r.status_code != 200:
+                raise RuntimeError(f'Drive {r.status_code} (partager la photo avec le compte de service ou « tous les utilisateurs disposant du lien »)')
+            donnees = r.content
+        else:
+            if m:
+                url = 'https://drive.google.com/uc?export=download&id=' + m.group(1)
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (carte des cinemas)'})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                donnees = r.read()
+        im = Image.open(io.BytesIO(donnees)).convert('RGB')
+        im.thumbnail((1200, 900))
+        im.save(dest, 'JPEG', quality=82, optimize=True, progressive=True)
+        return True
+    except Exception as e:
+        print(f'  ATTENTION : photo non récupérée ({e}) : {url[:80]}')
+        return False
+
+
 def construire(wb):
     cinemas = onglet(wb, 'Cinémas')
     salles = onglet(wb, 'Salles (détail)')
@@ -194,6 +224,7 @@ def construire(wb):
             'orium': oui(col(c, 'Label Orium')), 'statut': statut, 'integ': statut.lower() == 'en intégration',
             'adresse': adresse, 'cp': cp, 'region': REGION_DU_DEP.get(dep, ''), 'dep': dep,
             'tel': txt(col(c, 'Téléphone fixe')), 'mail': txt(col(c, 'Mail salle')), 'web': txt(col(c, 'Site web')),
+            'photo_src': txt(c.get('Lien photos') or c.get('Lien Photos') or ''),
             'lat': float(lat), 'lon': float(lon),
             'salles': len(sl), 'fauteuils': sum(num(x['f']) for x in sl),
             'laser': sum(x['laser'] for x in sl), 'k4': sum(x['res'] == '4K' for x in sl),
@@ -230,6 +261,12 @@ def main():
     source = sys.argv[1] if len(sys.argv) > 1 else telecharger_referentiel()
     wb = openpyxl.load_workbook(source, data_only=True, read_only=True)
     cin = construire(wb)
+    shutil.rmtree(SORTIE, ignore_errors=True)
+    os.makedirs(os.path.join(SORTIE, 'photos'))
+    for c in cin:
+        src = c.pop('photo_src', '')
+        if src.startswith('http') and telecharger_photo(src, os.path.join(SORTIE, 'photos', c['id'] + '.jpg')):
+            c['photo'] = 'photos/' + c['id'] + '.jpg'
     donnees = json.dumps(cin, ensure_ascii=False, separators=(',', ':'))
 
     b64 = lambda f: base64.b64encode(open(os.path.join(RES, f), 'rb').read()).decode()
@@ -247,8 +284,6 @@ def main():
         sys.exit(f'PUBLICATION BLOQUÉE : {len(fuites)} information(s) de l\'onglet Contacts '
                  f'se retrouveraient dans la page publique. Vérifier les onglets Cinémas / Salles.')
 
-    shutil.rmtree(SORTIE, ignore_errors=True)
-    os.makedirs(SORTIE)
     open(os.path.join(SORTIE, 'index.html'), 'w', encoding='utf-8').write(page)
     for f in ('pays.json', 'cv-white.png', 'kz-white.png', 'd3.min.js'):
         shutil.copy(os.path.join(RES, f), SORTIE)
