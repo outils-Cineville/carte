@@ -403,6 +403,11 @@ function tableHtml(list){
 }
 async function save(filename,data){
   emsg.textContent='Préparation…';
+  if(!(window.claude&&window.claude.use)){
+    try{const blob=data instanceof Blob?data:new Blob([data],{type:/\.html$/.test(filename)?'text/html;charset=utf-8':/\.csv$/.test(filename)?'text/csv;charset=utf-8':'image/svg+xml'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);emsg.textContent='Fichier téléchargé : '+filename}
+    catch(e){emsg.textContent="Le fichier n'a pas pu être téléchargé."}
+    return;
+  }
   try{const dl=dlNs||(dlNs=await window.claude?.use?.('downloads'));
     if(!dl){emsg.textContent="L'enregistrement de fichiers n'est pas disponible ici. Ouvrez la page dans claude.ai sur un ordinateur.";return}
     await dl.save({filename,data});emsg.textContent='Fichier enregistré : '+filename;
