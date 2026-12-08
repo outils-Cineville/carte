@@ -319,7 +319,8 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/bruz.jpg"
  },
  {
   "id": "concarneau",
@@ -468,7 +469,8 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/concarneau.jpg"
  },
  {
   "id": "dijon-c",
@@ -732,7 +734,8 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/dijon-c.jpg"
  },
  {
   "id": "dijon-d",
@@ -904,7 +907,8 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/dijon-d.jpg"
  },
  {
   "id": "dorlisheim",
@@ -1237,7 +1241,8 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/dorlisheim.jpg"
  },
  {
   "id": "henin-beaumont",
@@ -1547,7 +1552,8 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/henin-beaumont.jpg"
  },
  {
   "id": "la-roche-sur-yon",
@@ -1788,7 +1794,8 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/la-roche-sur-yon.jpg"
  },
  {
   "id": "landerneau",
@@ -2178,7 +2185,8 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/laval.jpg"
  },
  {
   "id": "les-ponts-de-ce",
@@ -2396,7 +2404,8 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/les-ponts-de-ce.jpg"
  },
  {
   "id": "lorient",
@@ -2683,7 +2692,8 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/lorient.jpg"
  },
  {
   "id": "morlaix",
@@ -2855,7 +2865,8 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/morlaix.jpg"
  },
  {
   "id": "nantes-k",
@@ -3027,7 +3038,8 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/nantes-k.jpg"
  },
  {
   "id": "pont-l-abbe",
@@ -3153,7 +3165,8 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/pont-l-abbe.jpg"
  },
  {
   "id": "quimper-c",
@@ -3417,14 +3430,15 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/quimper-c.jpg"
  },
  {
   "id": "quimper-k",
   "cle": "Quimper K",
   "nom": "Katorza Quimper",
   "ville": "Quimper",
-  "commune": "",
+  "commune": "Quimper",
   "enseigne": "Katorza",
   "type": "Art et Essai",
   "orium": false,
@@ -3589,7 +3603,8 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/quimper-k.jpg"
  },
  {
   "id": "savenay",
@@ -3738,14 +3753,15 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/savenay.jpg"
  },
  {
   "id": "st-brieuc",
   "cle": "St-Brieuc",
   "nom": "Club 6",
   "ville": "Saint-Brieuc",
-  "commune": "",
+  "commune": "Saint-Brieuc",
   "enseigne": "Club 6",
   "type": "Art et Essai",
   "orium": false,
@@ -3910,7 +3926,8 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/st-brieuc.jpg"
  },
  {
   "id": "st-nazaire",
@@ -4151,7 +4168,8 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/st-nazaire.jpg"
  },
  {
   "id": "st-sebastien-sur-loire",
@@ -4392,14 +4410,15 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/st-sebastien-sur-loire.jpg"
  },
  {
   "id": "tregueux",
   "cle": "Trégueux",
   "nom": "Cinéville Trégueux",
   "ville": "Trégueux",
-  "commune": "",
+  "commune": "Trégueux",
   "enseigne": "Cinéville",
   "type": "Généraliste",
   "orium": false,
@@ -4656,7 +4675,8 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/tregueux.jpg"
  },
  {
   "id": "vannes-c",
@@ -4897,7 +4917,8 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/vannes-c.jpg"
  },
  {
   "id": "vannes-g",
@@ -5046,7 +5067,8 @@
     "rem": "",
     "chk": ""
    }
-  ]
+  ],
+  "photo": "photos/vannes-g.jpg"
  },
  {
   "id": "vern-sur-seiche",
