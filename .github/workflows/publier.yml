@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploiement.outputs.page_url }}
+      url: ${{ steps.deploiement.outputs.page_url || steps.deploiement2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -43,6 +43,13 @@ jobs:
         with:
           path: _site
       - id: deploiement
+        uses: actions/deploy-pages@v4
+        continue-on-error: true   # GitHub ne trouve parfois pas encore le paquet : on réessaie
+      - name: Nouvel essai de publication si besoin
+        if: steps.deploiement.outcome == 'failure'
+        run: sleep 45
+      - id: deploiement2
+        if: steps.deploiement.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       # Garde une trace publique de ce qui est en ligne, et évite que GitHub ne mette
