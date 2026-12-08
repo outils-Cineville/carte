@@ -2185,8 +2185,7 @@
     "rem": "",
     "chk": ""
    }
-  ],
-  "photo": "photos/laval.jpg"
+  ]
  },
  {
   "id": "les-ponts-de-ce",
@@ -3767,11 +3766,11 @@
   "orium": false,
   "statut": "Actif",
   "integ": false,
-  "adresse": "",
-  "cp": "",
+  "adresse": "40 Bd Clémenceau",
+  "cp": "22000",
   "region": "Bretagne",
   "dep": "22",
-  "tel": "",
+  "tel": "02 96 33 83 26",
   "mail": "",
   "web": "https://www.katorza.fr/katorza/alaffiche/club6",
   "lat": 48.514,
@@ -4424,11 +4423,11 @@
   "orium": false,
   "statut": "Actif",
   "integ": false,
-  "adresse": "",
-  "cp": "",
+  "adresse": "1 Rue Jacques Tati",
+  "cp": "22950",
   "region": "Bretagne",
   "dep": "22",
-  "tel": "",
+  "tel": "02 96 01 55 44",
   "mail": "",
   "web": "https://tregueux.cineville.fr/programmes/tregueux",
   "lat": 48.49,
