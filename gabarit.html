@@ -192,12 +192,11 @@ th{font-weight:500;color:var(--mute);font-size:13px}
 </section>
 <section class="adsec pad" id="audiodescription">
   <div class="thd">
-    <div><h2>Salles équipées en audiodescription</h2><p>Pour les personnes aveugles ou malvoyantes : un récit des images, entendu au casque pendant la séance.</p></div>
+    <div><h2>Salles équipées en audiodescription</h2><p>Cliquez sur une ville pour ouvrir la fiche du cinéma.</p></div>
     <div class="acts"><button class="btn main" id="adPrint">Imprimer / PDF</button></div>
   </div>
   <div class="adfig" id="adfig"></div>
   <div class="adlist" id="adlist"></div>
-  <p class="adkey"><b>AudioEverywhere</b> : sur son smartphone, avec l'application gratuite et ses écouteurs. <b>Fidelio</b>, <b>USL</b> : boîtier et casque prêtés par le cinéma.</p>
 </section>
 <p class="foot pad" id="foot"></p>
 
@@ -472,7 +471,7 @@ function drawAd(){
 }
 function adSheet(){
   const l=adList(),t=adTot();
-  return `<div class="sh-figs">${[[t.cin,'cinémas équipés sur '+CIN.length],[t.eq,'salles équipées'],[Math.round(t.eq/t.all*100)+' %','des salles du réseau']].map(([v,x])=>`<div><b>${v}</b><span>${x}</span></div>`).join('')}</div><div class="sh-body"><table class="sh-tbl"><thead><tr><th>Ville</th><th>Cinéma</th><th class="num">Salles équipées</th><th>Système</th></tr></thead><tbody>${l.map(c=>`<tr><td><b>${esc(c.ville)}</b></td><td>${esc(c.nom)}${c.integ?' <span class="sh-int">(en intégration)</span>':''}</td><td class="num">${c.ad} / ${c.salles}</td><td>${esc(c.adsys.join(', '))}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${t.cin} cinémas</td><td class="num">${t.eq} / ${t.all}</td><td></td></tr></tfoot></table><p style="font-size:8.5pt;color:#3b475a;margin:3mm 0 0"><b>AudioEverywhere</b> : sur son smartphone, avec l'application gratuite et ses écouteurs. <b>Fidelio</b>, <b>USL</b> : boîtier et casque prêtés par le cinéma.</p></div>`;
+  return `<div class="sh-figs">${[[t.cin,'cinémas équipés sur '+CIN.length],[t.eq,'salles équipées'],[Math.round(t.eq/t.all*100)+' %','des salles du réseau']].map(([v,x])=>`<div><b>${v}</b><span>${x}</span></div>`).join('')}</div><div class="sh-body"><table class="sh-tbl"><thead><tr><th>Ville</th><th>Cinéma</th><th class="num">Salles équipées</th><th>Système</th></tr></thead><tbody>${l.map(c=>`<tr><td><b>${esc(c.ville)}</b></td><td>${esc(c.nom)}${c.integ?' <span class="sh-int">(en intégration)</span>':''}</td><td class="num">${c.ad} / ${c.salles}</td><td>${esc(c.adsys.join(', '))}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${t.cin} cinémas</td><td class="num">${t.eq} / ${t.all}</td><td></td></tr></tfoot></table></div>`;
 }
 function buildPages(){
   if(pvC==='ad')return [`<div class="sheet">${sheetHead('Salles équipées · '+todayFr(),'Audiodescription')}${adSheet()}<div class="sh-foot"><span>Source : référentiel des salles Cinéville, données au ${esc(MAJ)}. Tout le réseau, sans tenir compte des filtres.</span><span></span></div></div>`];
