@@ -131,6 +131,14 @@ th{font-weight:500;color:var(--mute);font-size:13px}
 .mrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .msg{font-size:14px;color:var(--soft);margin-top:12px;min-height:1.4em}
 .foot{color:var(--mute);font-size:13.5px;padding-block:0 32px}
+.adsec{padding-block:8px 44px}
+.adfig{display:flex;flex-wrap:wrap;gap:14px 34px;margin:4px 0 18px}.adfig b{display:block;font:600 clamp(24px,2.2vw,30px)/1 Archivo,sans-serif}.adfig span{font-size:13.5px;color:var(--mute)}
+.adlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.adc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.03);cursor:pointer;text-align:left;color:inherit;font:inherit}
+.adc:hover{border-color:var(--line2)}
+.adc .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.adc .t b{font:800 17px/1.2 Archivo,sans-serif}.adc .t em{font-style:normal;font-weight:700;color:var(--cyan);white-space:nowrap}
+.adc .n{font-size:13.5px;color:var(--mute);margin:1px 0 8px}.adc .s{font-size:13px;color:var(--soft);margin-top:8px}
+.adkey{margin:16px 0 0;color:var(--mute);font-size:13.5px}.adkey b{color:var(--soft);font-weight:600}
 @media(max-width:980px){.mapside{width:100%;justify-self:stretch}.panel{top:8px;right:8px;bottom:8px;left:8px;width:auto;background:rgba(7,22,52,.94)}.kpis{grid-template-columns:repeat(3,auto)}.mapside.open .mapwrap{border-radius:18px}}
 @media(max-width:600px){.mapwrap{aspect-ratio:auto;height:58vh;min-height:360px}.legend{left:10px;bottom:10px;gap:4px 12px;padding:6px 10px;max-width:calc(100% - 20px)}.fbar .count{margin-left:0;width:100%}}
 @media(max-width:600px){.mctl{right:16px;flex-wrap:wrap}.mctl button{white-space:nowrap;padding:5px 10px;font-size:13px}.logos img{height:24px}.logos .lkz{height:29px}.brand .acts{width:100%}.brand .acts .btn{flex:1}.legend{font-size:13px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-left:0;border-left:0;border-top:1px solid var(--line)}.figs div:nth-child(4){border-top:1px solid var(--line)}.opt{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:7px 6px}}
@@ -155,7 +163,7 @@ th{font-weight:500;color:var(--mute);font-size:13px}
 @media print{@page{size:A4 landscape;margin:0}html,body{background:#fff!important}body>*:not(#pv){display:none!important}#pv{position:static;display:block;background:none}.pvbar{display:none!important}.pvpages{display:block;padding:0;overflow:visible}.shw{width:auto;height:auto}.shw .sheet{transform:none;box-shadow:none;break-after:page}.shw:last-child .sheet{break-after:auto}}
 </style>
 
-<header class="brand pad"><div class="logos"><img src="cv-white.png" alt="Cinéville" class="lcv"><img src="kz-white.png" alt="Katorza" class="lkz"></div><div class="acts"><button class="btn main" data-act="exp">Exporter / imprimer</button></div></header>
+<header class="brand pad"><div class="logos"><img src="cv-white.png" alt="Cinéville" class="lcv"><img src="kz-white.png" alt="Katorza" class="lkz"></div><div class="acts"><button class="btn" id="goAd">Audiodescription</button><button class="btn main" data-act="exp">Exporter / imprimer</button></div></header>
 <section class="hero pad">
   <div class="head">
     <div class="top">
@@ -182,12 +190,21 @@ th{font-weight:500;color:var(--mute);font-size:13px}
   </div>
   <div class="tw"><table id="tbl"></table></div>
 </section>
+<section class="adsec pad" id="audiodescription">
+  <div class="thd">
+    <div><h2>Salles équipées en audiodescription</h2><p>Pour les personnes aveugles ou malvoyantes : un récit des images, entendu au casque pendant la séance.</p></div>
+    <div class="acts"><button class="btn main" id="adPrint">Imprimer / PDF</button></div>
+  </div>
+  <div class="adfig" id="adfig"></div>
+  <div class="adlist" id="adlist"></div>
+  <p class="adkey"><b>AudioEverywhere</b> : sur son smartphone, avec l'application gratuite et ses écouteurs. <b>Fidelio</b>, <b>USL</b> : boîtier et casque prêtés par le cinéma.</p>
+</section>
 <p class="foot pad" id="foot"></p>
 
 <div class="pv" id="pv" hidden>
   <div class="pvbar">
     <div class="pvt"><b>Aperçu avant impression</b><span id="pvinfo">A4 paysage</span></div>
-    <div class="seg" role="group" aria-label="Contenu"><button data-c="map">Carte</button><button data-c="tbl">Tableau</button><button data-c="both">Les deux</button></div>
+    <div class="seg" role="group" aria-label="Contenu"><button data-c="map">Carte</button><button data-c="tbl">Tableau</button><button data-c="both">Les deux</button><button data-c="ad">Audiodescription</button></div>
     <div class="seg" role="group" aria-label="Cadrage de la carte" id="segv"><button data-v="res">Tout le réseau</button><button data-v="ouest">Grand Ouest</button><button data-v="fr">France entière</button></div>
     <div class="pvact"><button class="btn main" id="ePrint">Imprimer / PDF</button><button class="btn" id="ePng">Image PNG</button><button class="btn" id="eCsv">Tableau Excel</button><button class="btn" id="eClose">Fermer</button></div>
     <p class="msg" id="emsg"></p>
@@ -200,6 +217,9 @@ th{font-weight:500;color:var(--mute);font-size:13px}
 <script>
 {
 const CIN=JSON.parse(document.getElementById('data').textContent);
+// Audiodescription : une salle est équipée si la colonne « Audio-description » est remplie et n'indique pas « Non »
+const adOk=s=>!!s.ad&&!/^non\b/i.test(String(s.ad).trim());
+CIN.forEach(c=>{const eq=(c.detail||[]).filter(adOk);c.ad=eq.length;c.adsys=[...new Set(eq.map(s=>String(s.ad).trim()))].sort()});
 const PIC={C:'data:image/png;base64,__CPNG__',K:'data:image/svg+xml;base64,__KSVG__'};
 const STAR='__STAR__';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -211,7 +231,7 @@ const COL=c=>isK(c)?'#FFDD00':'#5FD3FF';
 const starSvg=`<svg viewBox="128 0 92 100" aria-hidden="true"><path d="${STAR}"/></svg>`;
 const REGS=[...new Set(CIN.map(c=>c.region))].sort();
 const ENS=[...new Set(CIN.map(c=>c.enseigne))].sort((a,b)=>a==='Cinéville'?-1:b==='Cinéville'?1:a.localeCompare(b));
-const F0={type:'',enseigne:'',region:'',orium:false,laser:false,atmos:false,d3:false,hfr:false,k4:false,min:0};
+const F0={type:'',enseigne:'',region:'',orium:false,laser:false,atmos:false,d3:false,hfr:false,k4:false,ad:false,min:0};
 let showNames=true,F={...F0},sel=null,internal=false,sortK='nom',sortD=1,dlNs=null,hov=null;
 
 /* points lumineux */
@@ -235,7 +255,7 @@ function drawFilters(){
   `<select id="fEns" aria-label="Enseigne">${opt('','Toutes les enseignes',F.enseigne)}${ENS.map(e=>opt(e,e,F.enseigne)).join('')}</select>`+
   `<select id="fReg" aria-label="Région">${opt('','Toutes les régions',F.region)}${REGS.map(e=>opt(e,e,F.region)).join('')}</select>`+
   `<select id="fMin" aria-label="Nombre d'écrans">${[0,5,6,8,10,12].map(n=>opt(String(n),n?n+' écrans et plus':"Tous les nombres d'écrans",String(F.min))).join('')}</select>`+
-  [['orium','Orium'],['laser','Laser'],['k4','4K'],['atmos','Atmos'],['d3','3D'],['hfr','HFR']].map(([k,l])=>`<button class="pill" data-f="${k}" aria-pressed="${F[k]}">${l}</button>`).join('');
+  [['orium','Orium'],['laser','Laser'],['k4','4K'],['atmos','Atmos'],['d3','3D'],['hfr','HFR'],['ad','Audiodescription']].map(([k,l])=>`<button class="pill" data-f="${k}" aria-pressed="${F[k]}">${l}</button>`).join('');
   fil.querySelector('#fType').onchange=e=>{F.type=e.target.value;update()};
   fil.querySelector('#fEns').onchange=e=>{F.enseigne=e.target.value;update()};
   fil.querySelector('#fReg').onchange=e=>{F.region=e.target.value;update()};
@@ -243,9 +263,9 @@ function drawFilters(){
   fil.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{F[b.dataset.f]=!F[b.dataset.f];b.setAttribute('aria-pressed',F[b.dataset.f]);update()});
 }
 document.getElementById('fReset').onclick=()=>{F={...F0};drawFilters();update()};
-const pass=c=>(!F.type||c.type===F.type)&&(!F.enseigne||c.enseigne===F.enseigne)&&(!F.region||c.region===F.region)&&(!F.orium||c.orium)&&(!F.laser||c.laser)&&(!F.k4||c.k4)&&(!F.atmos||c.atmos)&&(!F.d3||c.d3)&&(!F.hfr||c.hfr)&&c.salles>=F.min;
+const pass=c=>(!F.type||c.type===F.type)&&(!F.enseigne||c.enseigne===F.enseigne)&&(!F.region||c.region===F.region)&&(!F.orium||c.orium)&&(!F.laser||c.laser)&&(!F.k4||c.k4)&&(!F.atmos||c.atmos)&&(!F.d3||c.d3)&&(!F.hfr||c.hfr)&&(!F.ad||c.ad)&&c.salles>=F.min;
 const vis=()=>CIN.filter(pass);
-const filtersLabel=()=>{const a=[];if(F.type)a.push(F.type);if(F.enseigne)a.push(F.enseigne);if(F.region)a.push(F.region);if(F.min)a.push(F.min+' écrans et plus');[['orium','Orium'],['laser','laser'],['k4','4K'],['atmos','Atmos'],['d3','3D'],['hfr','HFR']].forEach(([k,l])=>F[k]&&a.push(l));return a.join(', ')};
+const filtersLabel=()=>{const a=[];if(F.type)a.push(F.type);if(F.enseigne)a.push(F.enseigne);if(F.region)a.push(F.region);if(F.min)a.push(F.min+' écrans et plus');[['orium','Orium'],['laser','laser'],['k4','4K'],['atmos','Atmos'],['d3','3D'],['hfr','HFR'],['ad','audiodescription']].forEach(([k,l])=>F[k]&&a.push(l));return a.join(', ')};
 
 function kpis(list){
   const s=k=>list.reduce((a,c)=>a+c[k],0);
@@ -425,8 +445,8 @@ function logoURI(sel){
   const im=document.querySelector(sel);
   try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);return logoCache[sel]=c.toDataURL('image/png')}catch(e){return im.src}
 }
-function sheetHead(sub){
-  return `<div class="sh-head"><img src="${logoURI('.lcv')}" alt="Cinéville"><i></i><img class="lk" src="${logoURI('.lkz')}" alt="Katorza"><div class="tt"><b>Nos cinémas</b><span>${esc(sub)}</span></div></div>`;
+function sheetHead(sub,title){
+  return `<div class="sh-head"><img src="${logoURI('.lcv')}" alt="Cinéville"><i></i><img class="lk" src="${logoURI('.lkz')}" alt="Katorza"><div class="tt"><b>${esc(title||'Nos cinémas')}</b><span>${esc(sub)}</span></div></div>`;
 }
 function sheetFoot(n,tot){
   const fl=filtersLabel();
@@ -442,7 +462,20 @@ function tableSheet(list){
   const s=k=>list.reduce((a,c)=>a+c[k],0);
   return `<table class="sh-tbl"><thead><tr>${COLS.map(([k,l,nn])=>`<th class="${nn?'num':''}">${l}</th>`).join('')}</tr></thead><tbody>${sorted(list).map(c=>`<tr>${COLS.map(([k,l,nn])=>`<td class="${nn?'num':''}">${k==='nom'?esc(c.nom)+(c.integ?' <span class="sh-int">(en intégration)</span>':''):cell(c,k)}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td></td><td></td><td></td><td></td>${['salles','fauteuils','laser','k4','hfr','d3','atmos'].map(k=>`<td class="num">${fmt(s(k))}</td>`).join('')}<td></td></tr></tfoot></table>`;
 }
+const adList=()=>CIN.filter(c=>c.ad).sort((a,b)=>a.ville.localeCompare(b.ville,'fr')||a.nom.localeCompare(b.nom,'fr'));
+const adTot=()=>{const l=adList();return {cin:l.length,eq:l.reduce((a,c)=>a+c.ad,0),all:CIN.reduce((a,c)=>a+c.salles,0)}};
+function drawAd(){
+  const t=adTot();
+  document.getElementById('adfig').innerHTML=[[t.cin,`cinémas équipés sur ${CIN.length}`],[t.eq,'salles équipées'],[Math.round(t.eq/t.all*100)+' %','des salles du réseau']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  document.getElementById('adlist').innerHTML=adList().map(c=>`<button class="adc" data-id="${esc(c.id)}"><div class="t"><b>${esc(c.ville)}</b><em>${c.ad} / ${c.salles} salle${c.salles>1?'s':''}</em></div><div class="n">${esc(c.nom)}${c.integ?' · en intégration':''}</div>${meter([[c.ad,COL(c)]],c.salles)}<div class="s">${esc(c.adsys.join(', '))}</div></button>`).join('');
+  document.querySelectorAll('#adlist .adc').forEach(b=>b.onclick=()=>{openFiche(b.dataset.id,false);document.getElementById('mapbox').scrollIntoView({behavior:'smooth',block:'center'})});
+}
+function adSheet(){
+  const l=adList(),t=adTot();
+  return `<div class="sh-figs">${[[t.cin,'cinémas équipés sur '+CIN.length],[t.eq,'salles équipées'],[Math.round(t.eq/t.all*100)+' %','des salles du réseau']].map(([v,x])=>`<div><b>${v}</b><span>${x}</span></div>`).join('')}</div><div class="sh-body"><table class="sh-tbl"><thead><tr><th>Ville</th><th>Cinéma</th><th class="num">Salles équipées</th><th>Système</th></tr></thead><tbody>${l.map(c=>`<tr><td><b>${esc(c.ville)}</b></td><td>${esc(c.nom)}${c.integ?' <span class="sh-int">(en intégration)</span>':''}</td><td class="num">${c.ad} / ${c.salles}</td><td>${esc(c.adsys.join(', '))}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${t.cin} cinémas</td><td class="num">${t.eq} / ${t.all}</td><td></td></tr></tfoot></table><p style="font-size:8.5pt;color:#3b475a;margin:3mm 0 0"><b>AudioEverywhere</b> : sur son smartphone, avec l'application gratuite et ses écouteurs. <b>Fidelio</b>, <b>USL</b> : boîtier et casque prêtés par le cinéma.</p></div>`;
+}
 function buildPages(){
+  if(pvC==='ad')return [`<div class="sheet">${sheetHead('Salles équipées · '+todayFr(),'Audiodescription')}${adSheet()}<div class="sh-foot"><span>Source : référentiel des salles Cinéville, données au ${esc(MAJ)}. Tout le réseau, sans tenir compte des filtres.</span><span></span></div></div>`];
   const list=vis(),pages=[],tot=pvC==='both'?2:1,date=todayFr();
   if(pvC!=='tbl')pages.push(`<div class="sheet">${sheetHead('Le réseau · '+date)}${sheetFigs(list)}<div class="sh-body"><div class="sh-map">${exportMap(1500,640,pvV)}</div>${legendSheet()}</div>${sheetFoot(1,tot)}</div>`);
   if(pvC!=='map')pages.push(`<div class="sheet">${sheetHead('Les salles · '+date)}${pvC==='tbl'?sheetFigs(list):''}<div class="sh-body">${tableSheet(list)}</div>${sheetFoot(tot,tot)}</div>`);
@@ -455,17 +488,19 @@ function fitPages(){
 function renderPv(){
   document.querySelectorAll('#pv [data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===pvC));
   document.querySelectorAll('#pv [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===pvV));
-  document.getElementById('segv').setAttribute('aria-disabled',pvC==='tbl');
+  document.getElementById('segv').setAttribute('aria-disabled',pvC==='tbl'||pvC==='ad');document.getElementById('ePng').hidden=pvC==='ad';
   const pages=buildPages();
-  document.getElementById('pvinfo').textContent=`A4 paysage · ${pages.length} page${pages.length>1?'s':''} · reprend les filtres en cours`;
+  document.getElementById('pvinfo').textContent=`A4 paysage · ${pages.length} page${pages.length>1?'s':''} · `+(pvC==='ad'?'tout le réseau':'reprend les filtres en cours');
   pvpages.innerHTML=pages.map(p=>`<div class="shw">${p}</div>`).join('');
-  pvpages.querySelectorAll('.sh-tbl').forEach(tb=>{const box=tb.parentNode;let fs=10.5,pd=1.6;tb.style.setProperty('--fs',fs+'pt');tb.style.setProperty('--pd',pd+'mm');while(tb.offsetHeight>box.clientHeight-4&&fs>5.5){fs-=.25;pd=Math.max(.4,pd-.08);tb.style.setProperty('--fs',fs+'pt');tb.style.setProperty('--pd',pd.toFixed(2)+'mm')}});
+  pvpages.querySelectorAll('.sh-tbl').forEach(tb=>{const box=tb.parentNode;let fs=10.5,pd=1.6;tb.style.setProperty('--fs',fs+'pt');tb.style.setProperty('--pd',pd+'mm');while(box.scrollHeight>box.clientHeight+1&&fs>5.5){fs-=.25;pd=Math.max(.4,pd-.08);tb.style.setProperty('--fs',fs+'pt');tb.style.setProperty('--pd',pd.toFixed(2)+'mm')}});
   pvpages.querySelectorAll('.sh-map').forEach(m=>{const w=m.offsetWidth,h=m.offsetHeight;if(w&&h)m.innerHTML=exportMap(1500,Math.round(1500*h/w),pvV)});
   fitPages();
 }
 const pvRO=new ResizeObserver(fitPages);pvRO.observe(pvpages);
-document.querySelectorAll('[data-act=exp]').forEach(b=>b.onclick=()=>{pvV=view==='ouest'?'ouest':'res';pv.hidden=false;emsg.textContent='';document.body.style.overflow='hidden';renderPv()});
+document.querySelectorAll('[data-act=exp]').forEach(b=>b.onclick=()=>{pvV=view==='ouest'?'ouest':'res';if(pvC==='ad')pvC='map';pv.hidden=false;emsg.textContent='';document.body.style.overflow='hidden';renderPv()});
 const closePv=()=>{pv.hidden=true;document.body.style.overflow=''};
+document.getElementById('adPrint').onclick=()=>{pvC='ad';pv.hidden=false;emsg.textContent='';document.body.style.overflow='hidden';renderPv()};
+document.getElementById('goAd').onclick=()=>document.getElementById('audiodescription').scrollIntoView({behavior:'smooth',block:'start'});
 document.getElementById('eClose').onclick=closePv;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pv.hidden)closePv()});
 document.querySelectorAll('#pv [data-c]').forEach(b=>b.onclick=()=>{pvC=b.dataset.c;renderPv()});
@@ -485,7 +520,7 @@ async function save(filename,data,type){
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const todayFr=()=>new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
 document.getElementById('ePrint').onclick=()=>{
-  const name=`nos-cinemas-${pvC==='map'?'carte':pvC==='tbl'?'tableau':'carte-et-tableau'}-${today()}`;
+  const name=`nos-cinemas-${pvC==='map'?'carte':pvC==='tbl'?'tableau':pvC==='ad'?'audiodescription':'carte-et-tableau'}-${today()}`;
   if(!inClaude()){emsg.textContent='Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF » pour obtenir un PDF.';document.title=name;setTimeout(()=>{window.print();document.title=TITLE},50);return}
   const doc=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${name}</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#1a2438}.bar{font:600 15px Arial,sans-serif;padding:12px 16px;background:#071634;color:#fff;display:flex;gap:12px;align-items:center}.bar button{font:700 15px Arial;padding:9px 16px;border:0;border-radius:8px;background:#fff;color:#071634;cursor:pointer}.pg{display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px}.sheet{box-shadow:0 10px 30px rgba(0,0,0,.4)}${SHEETCSS}@media print{@page{size:A4 landscape;margin:0}body{background:#fff}.bar{display:none}.pg{display:block;padding:0}.sheet{box-shadow:none;break-after:page}.sheet:last-child{break-after:auto}}</style></head><body><div class="bar"><button onclick="window.print()">Imprimer / enregistrer en PDF</button><span>A4 paysage, marges : aucune.</span></div><div class="pg">${buildPages().join('')}</div></body></html>`;
   save(name+'.html',doc,'text/html;charset=utf-8');
@@ -499,15 +534,15 @@ document.getElementById('ePng').onclick=()=>{
 };
 document.getElementById('eCsv').onclick=()=>{
   const q=v=>{v=String(v??'');return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-  const Hd=['Cinéma','Ville','Enseigne','Type','Région','Orium','Statut','Adresse','Code postal','Commune','Téléphone','Mail','Site web','Salles','Fauteuils','Laser','4K','HFR','3D','Atmos','7.1','5.1','Plus grande salle','Plus grand écran (m)'];
-  const rows=sorted(vis()).map(c=>[c.nom,c.ville,c.enseigne,c.type,c.region,c.orium?'Oui':'Non',c.statut,c.adresse,c.cp,c.commune,c.tel,c.mail,c.web,c.salles,c.fauteuils,c.laser,c.k4,c.hfr,c.d3,c.atmos,c.s71,c.s51,c.maxf,dec(c.maxw)]);
+  const Hd=['Cinéma','Ville','Enseigne','Type','Région','Orium','Statut','Adresse','Code postal','Commune','Téléphone','Mail','Site web','Salles','Fauteuils','Laser','4K','HFR','3D','Atmos','7.1','5.1','Audiodescription','Plus grande salle','Plus grand écran (m)'];
+  const rows=sorted(vis()).map(c=>[c.nom,c.ville,c.enseigne,c.type,c.region,c.orium?'Oui':'Non',c.statut,c.adresse,c.cp,c.commune,c.tel,c.mail,c.web,c.salles,c.fauteuils,c.laser,c.k4,c.hfr,c.d3,c.atmos,c.s71,c.s51,c.ad,c.maxf,dec(c.maxw)]);
   save(`salles-cineville-${today()}.csv`,'﻿'+[Hd,...rows].map(r=>r.map(q).join(';')).join('\r\n'));
 };
 
 /* démarrage */
 const minS=Math.min(...CIN.map(c=>c.salles)),maxS=Math.max(...CIN.map(c=>c.salles));
 document.getElementById('foot').textContent=`Source : référentiel des salles, données au __MAJ__. Positions sur la carte approximatives (centre de la commune).`;
-drawFilters();kpis(CIN);drawTable();
+drawFilters();kpis(CIN);drawTable();drawAd();
 fetch('pays.json').then(r=>r.json()).then(g=>{
   PAYS=g;FR=g.features.find(f=>f.properties.A3==='FRA');
   const tp=d3.geoConicConformal().parallels([44,49]).rotate([-3,0]).fitSize([1000,1000],FR),xy=CIN.map(c=>tp([c.lon,c.lat]));
